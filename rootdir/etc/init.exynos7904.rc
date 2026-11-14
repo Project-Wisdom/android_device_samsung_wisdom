@@ -24,6 +24,10 @@ on init
     chown bluetooth bluetooth /sys/module/scsc_bt/parameters/bluetooth_address
 
 on late-fs
+    # SurfaceFlinger starts before the later on-boot cpuset expansion.
+    # Give its HighPerformance profile the final foreground mask at launch.
+    write /dev/cpuset/foreground/cpus 0-7
+
     # Start services for Boot Animation
     start servicemanager
     start surfaceflinger

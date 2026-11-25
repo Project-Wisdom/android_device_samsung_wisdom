@@ -16,7 +16,7 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
 # TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_KERNEL_CONFIG := wisdom_defconfig
 BOARD_CUSTOM_BOOTIMG := true
-BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/p205_bootimg.mk
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
 TARGET_CUSTOM_DTBTOOL := dtbhtoolExynos
 BOARD_BOOT_HEADER_VERSION := 1
 BOARD_KERNEL_CMDLINE := androidboot.hardware=exynos7904 firmware_class.path=/vendor/firmware
@@ -39,7 +39,7 @@ BOARD_ROOT_EXTRA_SYMLINKS := \
 # BOARD_PREBUILT_RECOVERYIMAGE := $(DEVICE_PATH)/prebuilt/recovery.img
 BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_USES_FULL_RECOVERY_IMAGE := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.recovery
 TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
 # Ramdisk compression: SM-P205 has a strictly bounded 38 MiB recovery partition.
 # Modern 64-bit Android 17 recovery ramdisk + 26 MB kernel exceeds 38 MiB with gzip.
@@ -71,7 +71,7 @@ VENDOR_SECURITY_PATCH := 2023-02-01
 include device/samsung/wisdom/BoardConfigPlatform.mk
 
 # Keep boot image headers aligned with the SM-P205 images that the bootloader
-# accepts. The prebuilt TWRP recovery is copied as-is by p205_bootimg.mk.
+# accepts. The prebuilt TWRP recovery is copied as-is by mkbootimg.mk.
 # mkbootimg no longer accepts --set_empty_second_addr. Preserve the value in
 # the v1 header after image creation; the P205 bootloader expects it with an
 # empty second stage.

@@ -1,7 +1,6 @@
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# Basic hardware bring-up defaults. This must be set before inheriting the
-# platform/vendor products because they gate camera packages on this variable.
+# Set the camera default before importing the platform and vendor products.
 TARGET_ENABLE_CAMERA_BRINGUP ?= true
 
 LINEAGE_SKIP_CUSTOM_LOCALES := true
@@ -9,8 +8,7 @@ LINEAGE_SKIP_CUSTOM_LOCALES := true
 PRODUCT_SHIPPING_API_LEVEL := 28
 PRODUCT_USE_DYNAMIC_PARTITIONS := false
 
-# Avoid .capex decompression through /data/apex while the Android 16 data-label
-# path is still unstable on the 4.4.177 kernel.
+# Keep uncompressed APEX packages for the legacy data-label path.
 PRODUCT_COMPRESSED_APEX := false
 
 # Release diagnostics. Keep larger log buffers for field debugging, but do not
@@ -29,15 +27,13 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.recovery.usb.adb.pid=685D \
     ro.recovery.usb.fastboot.pid=685D
 
-# Inherit the unified wisdom platform configuration.
 $(call inherit-product, device/samsung/wisdom/platform.mk)
 
 $(call inherit-product, vendor/samsung/wisdom/wisdom-vendor.mk)
 
-# Samsung's RIL and carrier-feature blobs look up OMC data under /product/omc
-# for CSC/network policy, including legacy CS fallback behavior. The OMC
-# cscfeature XML files are Samsung-encoded, so they are installed as prebuilt
-# modules instead of PRODUCT_COPY_FILES to avoid host xmllint validation.
+# Samsung RIL looks up CSC data under /product/omc. Keep the existing
+# package list for the encoded CSC files. The vendor OMC module definitions
+# are currently outside the Android.mk include graph.
 include vendor/samsung/wisdom/omc-packages.mk
 
 PRODUCT_PRODUCT_PROPERTIES += \
@@ -116,9 +112,6 @@ PRODUCT_PACKAGES += \
 	fstab.exynos7904 \
 	init.target.rc \
 	init.baseband.rc
-
-# Soong namespaces
-PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # Navigation bar mode overlays. The 2-button overlay is inherited from the
 # Lineage tablet config and is harmless to keep for now.

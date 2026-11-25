@@ -1,8 +1,7 @@
 # Copyright (C) 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-# Keep Samsung-compatible boot.img construction, but allow this device to ship
-# the recovery image that was validated on real SM-P205 hardware.
+# Build Samsung-compatible v1 boot and recovery images for SM-P205.
 
 ifeq ($(strip $(BOARD_KERNEL_SEPARATED_DT)),true)
 ifneq ($(strip $(BOARD_KERNEL_PREBUILT_DT)),true)

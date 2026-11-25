@@ -48,9 +48,7 @@ PRODUCT_PACKAGES += \
 TARGET_SCREEN_HEIGHT := 1920
 TARGET_SCREEN_WIDTH := 1200
 
-# Camera. Keep this gated during LOS22 bring-up so rescue packages can disable
-# it, but enable it by default from the wisdom product after provider, preview,
-# capture, and narrow vendorimage validation.
+# Camera is enabled by default. Rescue builds can omit its HAL packages.
 ifeq ($(TARGET_ENABLE_CAMERA_BRINGUP),true)
 PRODUCT_PACKAGES += \
     android.hardware.camera.device@3.6.vendor \

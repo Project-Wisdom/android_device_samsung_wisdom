@@ -1,26 +1,67 @@
 [
     {
         "repository": "android_device_samsung_slsi_sepolicy",
-        "target_path": "device/samsung_slsi/sepolicy"
+        "target_path": "device/samsung_slsi/sepolicy",
+        "branch": "lineage-24.0"
     },
     {
         "repository": "android_hardware_samsung",
-        "target_path": "hardware/samsung"
+        "target_path": "hardware/samsung",
+        "branch": "lineage-24.0"
     },
     {
         "repository": "android_hardware_samsung_slsi_libbt",
-        "target_path": "hardware/samsung_slsi/libbt"
+        "target_path": "hardware/samsung_slsi/libbt",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_config",
+        "target_path": "hardware/samsung_slsi-linaro/config",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_codec2",
+        "target_path": "hardware/samsung_slsi-linaro/codec2",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_exynos",
+        "target_path": "hardware/samsung_slsi-linaro/exynos",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_exynos5",
+        "target_path": "hardware/samsung_slsi-linaro/exynos5",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_graphics",
+        "target_path": "hardware/samsung_slsi-linaro/graphics",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_interfaces",
+        "target_path": "hardware/samsung_slsi-linaro/interfaces",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_openmax",
+        "target_path": "hardware/samsung_slsi-linaro/openmax",
+        "branch": "lineage-24.0"
+    },
+    {
+        "repository": "android_hardware_samsung_slsi-linaro_sgpu",
+        "target_path": "hardware/samsung_slsi-linaro/sgpu",
+        "branch": "lineage-24.0"
     },
     {
         "repository": "android_hardware_samsung_slsi_scsc_wifibt_wifi_hal",
-        "target_path": "hardware/samsung_slsi/scsc_wifibt/wifi_hal"
+        "target_path": "hardware/samsung_slsi/scsc_wifibt/wifi_hal",
+        "branch": "lineage-24.0"
     },
     {
         "repository": "android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib",
-        "target_path": "hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib"
-    },
-    {
-        "repository": "Project-Wisdom/proprietary_vendor_samsung_wisdom",
-        "target_path": "vendor/samsung/wisdom"
+        "target_path": "hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib",
+        "branch": "lineage-24.0"
     }
 ]

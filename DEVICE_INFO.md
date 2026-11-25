@@ -24,29 +24,14 @@ behavior.
 - Memory/storage public SKU: 3 GB RAM / 32 GB storage
 - Battery: 4200 mAh class
 - Factory Android generation: Android 9, so `PRODUCT_SHIPPING_API_LEVEL := 28`
-- Official firmware generation used for blobs: Android 11
-- Current bring-up baseline assumption: SM-P205 Android 11 stock firmware,
-  defaulting to `P205DXU6CVG2` until a dump from the exact target tablet is
-  provided and recorded here.
-- Kernel/dtbo currently staged in this tree:
-  - `device/samsung/wisdom/prebuilt/Image`
-  - `device/samsung/wisdom/prebuilt/recovery_dtbo`
-  - `device/samsung/wisdom/prebuilt/vbmeta.img`
-  `BoardConfig.mk` retains the prebuilt kernel as a rescue fallback, but the
-  current diagnostic build selects the source-built 4.4.302 kernel. The prebuilt
-  dtbo remains the recovery-compatible base. These files must be replaced
-  together from the same selected stock baseline; do not mix a recovery dtbo
-  with blobs or firmware from another build.
-- Recovery in this device tree is Lineage Recovery. Standalone third-party
-  recovery experiments are not the design baseline for `lineage_wisdom` bring-up.
-- Current diagnostic bring-up keeps `wisdom_defconfig` and leaves
-  `TARGET_FORCE_PREBUILT_KERNEL` unset. The permissive SELinux and panic-to-
-  recovery settings are temporary diagnostics; restore enforcing mode and
-  validate the p205 DTS before a release build.
-- The current boot test deliberately removes the `/data` `fileencryption` option
-  from boot, vendor, and recovery fstab files; userdata was formatted with the
-  user's authorization. This is a bring-up setting only. Revisit encryption
-  before any release build, and preserve the user's IMS/CarrierConfig/OMC tree.
+- The device extraction list records SM-P205 Android 11 firmware
+  `P205DXS6CWA2`. The platform list also contains inherited universal7904
+  blobs and local fixups. See the extraction lists for source paths.
+- Normal ROM builds use the source 4.4.302 kernel and `wisdom_defconfig`.
+  `prebuilt/Image` is the rescue fallback. The P205-compatible
+  `prebuilt/recovery_dtbo` supplies both the standalone and recovery DTBO.
+- Native DerpFest recovery uses `rootdir/etc/fstab.recovery`.
+  Android and recovery fstab files both specify ext4 userdata with FBE v1.
 - Bluetooth bring-up is enabled through the Samsung SLSI H4 vendor library and
   `/dev/scsc_h4_0`. The 2026-05-25 pstore logs previously showed
   `com.android.bluetooth` aborting when the HCI service could not start, so

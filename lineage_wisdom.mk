@@ -62,8 +62,7 @@ PRODUCT_PACKAGES := $(filter-out Updater,$(PRODUCT_PACKAGES))
 PRODUCT_PACKAGES += \
     SettingsIntelligence
 
-# Final package pruning after Lineage common inheritance. The P205 camera stack
-# must use Samsung/P205 prebuilt implementations, not AOSP generic stubs.
+# Keep the Wisdom camera implementations after Lineage common inheritance.
 PRODUCT_PACKAGES := $(filter-out \
     android.hardware.camera.provider@2.4-legacy \
     android.hardware.camera.provider@2.5-legacy \
@@ -82,7 +81,7 @@ PRODUCT_PACKAGES += webview_system
 
 # DerpFest's breakfast helper resolves a device codename to lineage_<device>.
 # Keep this product prefix for DerpFest build integration; wisdom is the
-# canonical device path and p205 remains the hardware/model alias for SM-P205.
+# canonical device codename.
 PRODUCT_DEVICE := wisdom
 PRODUCT_NAME := lineage_wisdom
 PRODUCT_MODEL := SM-P205

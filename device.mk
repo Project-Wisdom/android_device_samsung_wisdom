@@ -43,7 +43,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.simbased.changetype=NONE \
     ro.omc.disabler=FALSE
 
-# P205 stock camera provider uses Samsung's prebuilt camera.device/provider
+# The Wisdom camera provider uses Samsung's prebuilt camera.device/provider
 # legacy implementations. Do not install AOSP stubs with the same stems.
 PRODUCT_PACKAGES := $(filter-out \
     android.hardware.camera.provider@2.4-legacy \
@@ -121,5 +121,5 @@ PRODUCT_PACKAGES += \
     NavigationBarModeGesturalOverlay \
     TransparentNavigationBarOverlay \
     PhhImsFrameworkOverlay \
-    framework_compatibility_matrix.p205_kernel_2.xml \
-    framework_compatibility_matrix.p205_fcm_5.xml
+    framework_compatibility_matrix.wisdom_kernel_2.xml \
+    framework_compatibility_matrix.wisdom_fcm_5.xml

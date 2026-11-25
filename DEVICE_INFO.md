@@ -28,7 +28,7 @@ behavior.
   `P205DXS6CWA2`. The platform list also contains inherited universal7904
   blobs and local fixups. See the extraction lists for source paths.
 - Normal ROM builds use the source 4.4.302 kernel and `wisdom_defconfig`.
-  `prebuilt/Image` is the rescue fallback. The P205-compatible
+  `prebuilt/Image` is the rescue fallback. The recovery-compatible
   `prebuilt/recovery_dtbo` supplies both the standalone and recovery DTBO.
 - Native DerpFest recovery uses `rootdir/etc/fstab.recovery`.
   Android and recovery fstab files both specify ext4 userdata with FBE v1.
@@ -44,14 +44,14 @@ behavior.
   speaker amplifier firmware is installed to both `/vendor/firmware` and the
   boot/recovery ramdisks under `/lib/firmware` because the kernel requests it
   before vendor is mounted.
-- Do not ship `gsi_skip_mount.cfg` in p205 device builds. It skips `/product`
+- Do not ship `gsi_skip_mount.cfg` in Wisdom builds. It skips `/product`
   and `/system_ext`, which made the 2026-05-25 build boot without product
   permissions/overlays and caused SystemUI to crash because
   `lineageglobalactions` was never published.
 
 ## Vendor Firmware Hashes
 
-Current p205 camera firmware blobs:
+Wisdom camera firmware hashes:
 
 ```text
 edaf335c151ad2d830db2d48fef302fd5bd3219e142bf58f7045a87097332949  fimc_is_lib.bin

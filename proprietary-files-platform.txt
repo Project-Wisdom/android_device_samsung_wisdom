@@ -126,7 +126,6 @@ vendor/firmware/mfc_fw.bin
 # RIL
 -vendor/bin/cbd
 -vendor/bin/hw/rild
-# -vendor/bin/secril_config_svc;MODULE=secril_config_svc.p205 # Built from source in Android 17
 vendor/etc/init/init.vendor.rilchip.rc
 vendor/etc/plmn_delta.bin
 vendor/etc/plmn_delta_attaio.bin

@@ -158,7 +158,7 @@ BOARD_BOOT_HEADER_VERSION := 1
 BOARD_KERNEL_CMDLINE := androidboot.hardware=exynos7904 firmware_class.path=/vendor/firmware
 
 # DTBO
-# The recovery-compatible P205 DTBO also supplies the standalone DTBO image.
+# The recovery-compatible Wisdom DTBO also supplies the standalone DTBO image.
 # Its speaker route uses the runtime `tfa98xx-aif-9-34` widget.
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
 BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
@@ -220,9 +220,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     hardware/samsung/vintf/samsung_framework_compatibility_matrix.xml \
     device/samsung/wisdom/framework_compatibility_matrix.xml
 
-# The P205 bootloader expects the v1 second-stage address even when the
+# The SM-P205 bootloader expects the v1 second-stage address even when the
 # second stage is empty. mkbootimg.mk writes it after generating the image.
-P205_BOOTIMAGE_EMPTY_SECOND_ADDR := 0x10f00000
+WISDOM_BOOTIMAGE_EMPTY_SECOND_ADDR := 0x10f00000
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --second_offset 0x00f00000 --tags_offset 0x00000100 --header_version 1 --board SRPSA16A009RU --os_version 12.0.0 --os_patch_level 2099-12
 BOARD_RECOVERY_MKBOOTIMG_ARGS := $(BOARD_MKBOOTIMG_ARGS)
 

@@ -5,7 +5,7 @@
 #
 
 from os import path
-from extract_utils.file import File
+from extract_utils.elf_parser import DT, SHT, ELFFile
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -24,6 +24,69 @@ from extract_utils.makefiles import (
 )
 from extract_utils.tools import android_root
 
+camera_library_aliases = {
+    'android.hardware.camera.provider@2.4-legacy.so': 'wisdom.camera.provider@2.4.so',
+    'android.hardware.camera.provider@2.5-legacy.so': 'wisdom.camera.provider@2.5.so',
+    'camera.device@1.0-impl.so': 'wisdom.camera@1.0-impl.so',
+    'camera.device@3.2-impl.so': 'wisdom.camera@3.2-impl.so',
+    'camera.device@3.3-impl.so': 'wisdom.camera@3.3-impl.so',
+    'camera.device@3.4-impl.so': 'wisdom.camera@3.4-impl.so',
+    'camera.device@3.5-impl.so': 'wisdom.camera@3.5-impl.so',
+    'vendor.samsung.hardware.camera.provider@4.0.so': 'wisdom.camera.provider@4.0.so',
+}
+
+DT_SONAME = 14
+
+
+def fix_camera_library_aliases(_ctx, file, file_path, *, tmp_dir=None):
+    # Keep replacements within their original dynamic string slots. Growing
+    # the string table with patchelf can relocate the Samsung ELF headers.
+    with open(file_path, 'r+b') as blob:
+        elf = ELFFile(blob)
+        dynamic = next(elf.iter_sections(SHT.DYNAMIC))
+        address, size, _ = elf.dynamic_section_strtab(dynamic)
+        if address is None or size is None:
+            raise ValueError(f'{file.dst}: missing ELF dynamic string table')
+        start, _ = elf.address_to_offset(address, size)
+        if start is None:
+            raise ValueError(f'{file.dst}: invalid ELF dynamic string table')
+
+        replacements = {}
+        for entry in elf.iter_section_dyn(dynamic):
+            if entry.d_tag not in (DT.NEEDED, DT_SONAME):
+                continue
+            if not 0 <= entry.d_val < size:
+                raise ValueError(f'{file.dst}: invalid ELF library name offset')
+            offset = start + entry.d_val
+            end = elf.mm.find(b'\0', offset, start + size)
+            if end < 0:
+                raise ValueError(f'{file.dst}: unterminated ELF library name')
+            old = elf.mm[offset:end].decode()
+            if entry.d_tag == DT_SONAME:
+                alias = None
+                if file.basename in camera_library_aliases.values():
+                    alias = file.basename
+            else:
+                alias = camera_library_aliases.get(old)
+            if alias is None:
+                continue
+            encoded = alias.encode()
+            if len(encoded) > end - offset:
+                raise ValueError(f'{file.dst}: {alias} does not fit its ELF string slot')
+            replacements[offset] = encoded.ljust(end - offset, b'\0')
+
+        for offset, data in replacements.items():
+            blob.seek(offset)
+            blob.write(data)
+
+
+camera_alias_paths = tuple(
+    f'vendor/{abi}/{alias}'
+    for abi in ('lib', 'lib64')
+    for alias in camera_library_aliases.values()
+)
+
+
 blob_fixups: blob_fixups_user_type = {
     ('vendor/lib/libwvhidl.so', 'vendor/lib/mediadrm/libwvdrmengine.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
@@ -39,32 +102,7 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/lib/libhifills.so', 'vendor/lib64/libhifills.so'): blob_fixup()
         .add_needed('libunwindstack.so'),
     (
-        'vendor/lib/android.hardware.camera.provider@2.4-legacy.p205.so',
-        'vendor/lib/android.hardware.camera.provider@2.5-legacy.p205.so',
-        'vendor/lib/camera.device@1.0-impl.p205.so',
-        'vendor/lib/camera.device@3.2-impl.p205.so',
-        'vendor/lib/camera.device@3.3-impl.p205.so',
-        'vendor/lib/camera.device@3.4-impl.p205.so',
-        'vendor/lib/camera.device@3.5-impl.p205.so',
-        'vendor/lib/vendor.samsung.hardware.camera.provider@4.0.p205.so',
-        'vendor/lib64/android.hardware.camera.provider@2.4-legacy.p205.so',
-        'vendor/lib64/android.hardware.camera.provider@2.5-legacy.p205.so',
-        'vendor/lib64/camera.device@1.0-impl.p205.so',
-        'vendor/lib64/camera.device@3.2-impl.p205.so',
-        'vendor/lib64/camera.device@3.3-impl.p205.so',
-        'vendor/lib64/camera.device@3.4-impl.p205.so',
-        'vendor/lib64/camera.device@3.5-impl.p205.so',
-        'vendor/lib64/vendor.samsung.hardware.camera.provider@4.0.p205.so',
-    ): blob_fixup()
-        .fix_soname()
-        .replace_needed('android.hardware.camera.provider@2.4-legacy.so', 'android.hardware.camera.provider@2.4-legacy.p205.so')
-        .replace_needed('android.hardware.camera.provider@2.5-legacy.so', 'android.hardware.camera.provider@2.5-legacy.p205.so')
-        .replace_needed('camera.device@1.0-impl.so', 'camera.device@1.0-impl.p205.so')
-        .replace_needed('camera.device@3.2-impl.so', 'camera.device@3.2-impl.p205.so')
-        .replace_needed('camera.device@3.3-impl.so', 'camera.device@3.3-impl.p205.so')
-        .replace_needed('camera.device@3.4-impl.so', 'camera.device@3.4-impl.p205.so')
-        .replace_needed('camera.device@3.5-impl.so', 'camera.device@3.5-impl.p205.so'),
-    (
+        *camera_alias_paths,
         'vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service',
         'vendor/lib/hw/vendor.samsung.hardware.camera.provider@4.0-impl.so',
         'vendor/lib/vendor.samsung.hardware.camera.provider@4.0-legacy.so',
@@ -72,15 +110,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/vendor.samsung.hardware.camera.provider@4.0-impl.so',
         'vendor/lib64/vendor.samsung.hardware.camera.provider@4.0-legacy.so',
         'vendor/lib64/vendor.samsung.hardware.camera.device@5.0-impl.so',
-    ): blob_fixup()
-        .replace_needed('android.hardware.camera.provider@2.4-legacy.so', 'android.hardware.camera.provider@2.4-legacy.p205.so')
-        .replace_needed('android.hardware.camera.provider@2.5-legacy.so', 'android.hardware.camera.provider@2.5-legacy.p205.so')
-        .replace_needed('vendor.samsung.hardware.camera.provider@4.0.so', 'vendor.samsung.hardware.camera.provider@4.0.p205.so')
-        .replace_needed('camera.device@1.0-impl.so', 'camera.device@1.0-impl.p205.so')
-        .replace_needed('camera.device@3.2-impl.so', 'camera.device@3.2-impl.p205.so')
-        .replace_needed('camera.device@3.3-impl.so', 'camera.device@3.3-impl.p205.so')
-        .replace_needed('camera.device@3.4-impl.so', 'camera.device@3.4-impl.p205.so')
-        .replace_needed('camera.device@3.5-impl.so', 'camera.device@3.5-impl.p205.so'),
+    ): blob_fixup().call(fix_camera_library_aliases, need_tmp_dir=False),
     (
         'vendor/bin/hw/rild',
         'vendor/lib/libril-samsung.so',

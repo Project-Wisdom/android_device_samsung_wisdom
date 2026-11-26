@@ -22,7 +22,7 @@ WISDOM_DTBO_MODEM := $(DEVICE_PATH)/dtbo/wisdom-modem.dtsi
 WISDOM_DTBO_DTC := $(TOP)/prebuilts/kernel-build-tools/linux-x86/bin/dtc
 WISDOM_MKDTIMG := $(TOP)/prebuilts/kernel-build-tools/linux-x86/bin/mkdtimg
 
-$(WISDOM_RECOVERY_DTBO_PAYLOAD): $(WISDOM_RECOVERY_DTBO_SRC) $(WISDOM_DTBO_COMMON) $(WISDOM_DTBO_THERMAL) $(WISDOM_DTBO_CPUFREQ) $(WISDOM_DTBO_DTC)
+$(WISDOM_RECOVERY_DTBO_PAYLOAD): $(WISDOM_RECOVERY_DTBO_SRC) $(WISDOM_DTBO_COMMON) $(WISDOM_DTBO_DISPLAY) $(WISDOM_DTBO_THERMAL) $(WISDOM_DTBO_CPUFREQ) $(WISDOM_DTBO_DTC)
 	@mkdir -p $(dir $@)
 	$(hide) $(WISDOM_DTBO_DTC) -@ -Wno-chosen_node_is_root -I dts -O dtb -o $@ $<
 

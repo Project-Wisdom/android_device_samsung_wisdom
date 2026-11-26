@@ -65,6 +65,11 @@
 	hs_tune_param = <&wisdom_usb_hs_tune>;
 };
 
+/* Preserve the captured SM-P205 stock ceiling if ECT/ASV lookup falls back. */
+&{/mali@11500000} {
+	gpu_max_clock_limit = <845000>;
+};
+
 &reserved_memory {
 	#address-cells = <2>;
 	#size-cells = <1>;

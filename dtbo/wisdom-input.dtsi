@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Board wiring from the Samsung Wisdom touchscreen and pen description.
+ * Copyright (c) Samsung Electronics Co., Ltd.
+ */
+
+&{/} {
+	wisdom_touch_supply: tsp-ldo-en {
+		compatible = "regulator-fixed";
+		regulator-name = "tsp_ldo_en";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpg3 2 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+
+	wisdom_pen_supply: wacom-ldo-en {
+		compatible = "regulator-fixed";
+		regulator-name = "wacom_3.3v";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpg3 3 0>;
+		enable-active-high;
+	};
+};
+
+&pinctrl_0 {
+	wisdom_touch_irq: attn-irq {
+		samsung,pins = "gpa0-0";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+
+	wisdom_touch_input: attn-input {
+		samsung,pins = "gpa0-0";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+	};
+
+	wisdom_pen_irq: epen-int-active {
+		samsung,pins = "gpa1-0", "gpa1-1";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&i2c4_bus {
+	samsung,pin-pud = <0>;
+	samsung,pin-drv = <0>;
+};
+
+&i2c6_bus {
+	samsung,pin-pud = <0>;
+	samsung,pin-drv = <0>;
+};
+
+/* Both I2C adapters use the single clock requested by the 5.10 driver. */
+&i2c_4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	clocks = <&clock 0x38>;
+	clock-names = "i2c";
+	interrupt-parent = <&gic>;
+	interrupts = <0 252 4>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_bus>;
+	samsung,i2c-sda-delay = <100>;
+	samsung,i2c-max-bus-freq = <400000>;
+	status = "okay";
+
+	touchscreen@20 {
+		compatible = "zinitix,bt532_ts_device";
+		reg = <0x20>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&wisdom_touch_irq>;
+		pinctrl-1 = <&wisdom_touch_input>;
+		zinitix,irq_gpio = <&gpa0 0 0>;
+		zinitix,gpio_ldo_en;
+		zinitix,regulator_avdd = "tsp_ldo_en";
+		zinitix,x_resolution = <1200>;
+		zinitix,y_resolution = <1920>;
+		zinitix,page_size = <128>;
+		zinitix,chip_name = "ZT7548";
+		zinitix,firmware_name = "tsp_zinitix/zt7548_wisdom.fw";
+		zinitix,aot = "true";
+		zinitix,factory_item_version = <5>;
+	};
+};
+
+&i2c_6 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	clocks = <&clock 0x3a>;
+	clock-names = "i2c";
+	interrupt-parent = <&gic>;
+	interrupts = <0 254 1>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c6_bus>;
+	samsung,i2c-sda-delay = <100>;
+	samsung,i2c-max-bus-freq = <400000>;
+	status = "okay";
+
+	wacom@56 {
+		compatible = "wacom,w90xx";
+		reg = <0x56>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wisdom_pen_irq>;
+		interrupt-parent = <&gpa1>;
+		interrupts = <1 8>;
+		vddo-supply = <&wisdom_pen_supply>;
+		wacom,irq-gpio = <&gpa1 1 1>;
+		wacom,pdct-gpio = <&gpa1 0 1>;
+		wacom,fwe-gpio = <&gpg1 3 0>;
+		wacom,irq_type = <8>;
+		wacom,boot_addr = <0x09>;
+		wacom,origin = <0 0>;
+		wacom,max_coords = <17222 10764>;
+		wacom,max_pressure = <4095>;
+		wacom,max_x_tilt = <63>;
+		wacom,max_y_tilt = <63>;
+		wacom,max_height = <255>;
+		/* Samsung Wacom factory firmware consumes this metadata. */
+		wacom,project_name = "WISDOM", "P205";
+		wacom,invert = <1 0 1>;
+		wacom,fw_path = "epen/w9019_wisdom.fw";
+		wacom,ic_type = <9019>;
+		wacom,use_virtual_softkey;
+		wacom,support_aop_mode = "1";
+		wacom,support_aot_mode;
+	};
+};

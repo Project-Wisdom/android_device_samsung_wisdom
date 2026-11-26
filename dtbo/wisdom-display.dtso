@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Wisdom HX8279D panel data from Samsung's display-lcd_wisdom_common.dtsi.
+ * Copyright (c) Samsung Electronics Co., Ltd.
+ *
+ * This overlay adapts the display chain on the SM-P205 stock base to 5.10.
+ * The other normal-boot subsystems need their own adaptation.
+ */
+
+/dts-v1/;
+/plugin/;
+
+&{/} {
+	wisdom_panel_power: decon_board_hx8279d {
+		gpio_ldo_en = <&gpg2 6 0>;
+		gpio_lcd_rst = <&gpg1 7 0>;
+		gpio_buck_en = <&gpg2 7 0>;
+
+		dsim_set_panel_power_enable {
+			type = "gpio,high", "gpio_ldo_en",
+			       "delay,usleep", "10000",
+			       "gpio,high", "gpio_buck_en",
+			       "delay,usleep", "15000";
+		};
+
+		dsim_set_panel_power_disable {
+			type = "gpio,low", "gpio_lcd_rst",
+			       "gpio,low", "gpio_buck_en",
+			       "delay,usleep", "10000",
+			       "gpio,low", "gpio_ldo_en";
+		};
+
+		dsim_reset_panel {
+			type = "gpio,high", "gpio_lcd_rst",
+			       "delay,usleep", "10000",
+			       "gpio,low", "gpio_lcd_rst",
+			       "delay,usleep", "10000",
+			       "gpio,high", "gpio_lcd_rst",
+			       "delay,usleep", "10000";
+		};
+	};
+
+	wisdom_panel: hx8279d {
+		mode = <0>;
+		resolution = <1200 1920>;
+		size = <108 172>;
+		ddi_type = <0>;
+		timing,refresh = <60>;
+		timing,h-porch = <40 168 10>;
+		timing,v-porch = <14 18 4>;
+		timing,dsi-hs-clk = <997>;
+		timing,pms = <4 307 1>;
+		timing,dsi-escape-clk = <16>;
+		mic_en = <0>;
+		mic_ratio = <0>;
+		mic_ver = <0>;
+		type_of_ddi = <0>;
+		dsc_en = <0>;
+		dsc_cnt = <0>;
+		dsc_slice_num = <0>;
+		data_lane = <4>;
+		vt_compensation = <708>;
+		clklane_onoff = <1>;
+		decon_board = <&wisdom_panel_power>;
+	};
+};
+
+&dsim_0 {
+	lcd_info = <&wisdom_panel>;
+	/* GIC SPI numbers match the stock tree; flags follow the 5.10 DPU. */
+	interrupt-parent = <&gic>;
+	interrupts = <0 125 4>;
+	power-domains = <&pd_dispaud>;
+};
+
+&decon_f {
+	interrupt-parent = <&gic>;
+	interrupts = <0 115 4>, <0 114 4>, <0 113 4>, <0 112 4>;
+	power-domains = <&pd_dispaud>;
+	psr_mode = <0>;
+	trig_mode = <1>;
+	dsi_mode = <0>;
+};
+
+&pd_dispaud {
+	compatible = "samsung,exynos7885-dispaud-pd";
+	#power-domain-cells = <0>;
+	samsung,pmu = <&pmu_system_controller>;
+};
+
+&sysmmu_dpu {
+	compatible = "samsung,exynos7885-sysmmu";
+	interrupt-parent = <&gic>;
+	interrupts = <0 128 4>, <0 127 4>;
+	power-domains = <&pd_dispaud>;
+	/* 5.10 reads the stock display bus window from the SYSMMU itself. */
+	dma-window = <0x10000000 0xefff0000>;
+};
+
+&idma_g0 {
+	interrupt-parent = <&gic>;
+	interrupts = <0 121 4>;
+	power-domains = <&pd_dispaud>;
+};
+
+&idma_g1 {
+	interrupt-parent = <&gic>;
+	interrupts = <0 122 4>;
+	power-domains = <&pd_dispaud>;
+};
+
+&idma_gf {
+	interrupt-parent = <&gic>;
+	interrupts = <0 123 4>;
+	power-domains = <&pd_dispaud>;
+};
+
+&idma_vg0 {
+	interrupt-parent = <&gic>;
+	interrupts = <0 124 4>, <0 120 4>;
+	power-domains = <&pd_dispaud>;
+};

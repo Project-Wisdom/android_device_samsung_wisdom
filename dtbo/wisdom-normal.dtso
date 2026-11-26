@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+/dts-v1/;
+/plugin/;
+
+/include/ "wisdom-boot-common.dtsi"
+/include/ "wisdom-display.dtsi"
+
+&{/} {
+	usb_notifier {
+		compatible = "samsung,usb-notifier";
+		udc = <&udc>;
+	};
+};
+
+&usbdrd_dwc3 {
+	dr_mode = "otg";
+	/* The 5.10 Exynos glue supplies the MUIC/CCIC events through extcon. */
+	extcon = <&udc>;
+};

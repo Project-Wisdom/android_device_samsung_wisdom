@@ -7,9 +7,6 @@
  * The other normal-boot subsystems need their own adaptation.
  */
 
-/dts-v1/;
-/plugin/;
-
 &{/} {
 	wisdom_panel_power: decon_board_hx8279d {
 		gpio_ldo_en = <&gpg2 6 0>;

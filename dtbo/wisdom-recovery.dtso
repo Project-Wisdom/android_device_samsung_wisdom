@@ -8,6 +8,7 @@
  * 5.10 serial/clock drivers. Leave UART1 unchanged until its clock path is
  * ported and verified. */
 /include/ "wisdom-boot-common.dtsi"
+/include/ "wisdom-thermal.dtsi"
 
 &usbdrd_dwc3 {
 	/* Recovery needs a fixed gadget role for USB diagnostics. */

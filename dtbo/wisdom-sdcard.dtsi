@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&{/aliases} {
+	mmc1 = "/dwmmc2@13550000";
+};
+
+&{/pinctrl@11CB0000} {
+	wisdom_sdcard_cd: sdcard-cd {
+		samsung,pins = "gpa0-7";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <3>;
+	};
+};
+
+&dwmmc_2 {
+	status = "okay";
+	interrupt-parent = <&gic>;
+	interrupts = <0 147 4>;
+	/* Exynos7885 GATE_MMC_CARD and MMC_CARD. */
+	clocks = <&clock 0xfa>, <&clock 0x103>;
+	clock-names = "biu", "ciu";
+
+	bus-width = <4>;
+	disable-wp;
+	cap-sd-highspeed;
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
+	max-frequency = <200000000>;
+	fifo-depth = <64>;
+	cd-gpios = <&gpa0 7 1>;
+	cd-debounce-delay-ms = <200>;
+	vmmc-supply = <&l35_reg>;
+	vqmmc-supply = <&l2_reg>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sd2_clk &sd2_cmd &sd2_bus1 &sd2_bus4 &wisdom_sdcard_cd>;
+
+	samsung,dw-mshc-ciu-div = <3>;
+	samsung,dw-mshc-sdr-timing = <3 0 2 0>;
+	samsung,dw-mshc-ddr-timing = <3 0 2 1>;
+	samsung,dw-mshc-sdr50-timing = <3 0 4 2>;
+	samsung,dw-mshc-sdr104-timing = <3 0 3 0>;
+};

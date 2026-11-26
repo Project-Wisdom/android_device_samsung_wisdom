@@ -64,3 +64,18 @@
 	status = "okay";
 	hs_tune_param = <&wisdom_usb_hs_tune>;
 };
+
+&reserved_memory {
+	#address-cells = <2>;
+	#size-cells = <1>;
+
+	/* S-Boot supplies this table before entering the kernel. */
+	wisdom_ect: ect@90000000 {
+		reg = <0 0x90000000 0x19000>;
+		no-map;
+	};
+};
+
+&{/ect} {
+	memory-region = <&wisdom_ect>;
+};

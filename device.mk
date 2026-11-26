@@ -101,6 +101,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.radio.voice_capable=1 \
     ro.vendor.telephony.force_legacy_voice_capability=1
 
+# The Wisdom RIL init actions use the Lineage Samsung property loader.
+PRODUCT_PACKAGES += secril_config_svc
+
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-service \

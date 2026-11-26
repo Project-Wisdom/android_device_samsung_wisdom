@@ -20,6 +20,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 # Inherit device configuration
 $(call inherit-product, device/samsung/wisdom/device.mk)
 
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+
 # Keep the media frontends installed. Canvas handles screenshot editing while
 # FossifyGallery provides the gallery browser; Aperture is the camera frontend.
 PRODUCT_PACKAGES += \

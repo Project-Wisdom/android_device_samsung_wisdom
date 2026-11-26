@@ -38,7 +38,18 @@ BOARD_RECOVERY_IMAGE_PREPARE += \
     grep -q '^service.adb.root=' $(TARGET_RECOVERY_ROOT_OUT)/prop.default || echo 'service.adb.root=1' >> $(TARGET_RECOVERY_ROOT_OUT)/prop.default; \
     cp -f $(TARGET_RECOVERY_ROOT_OUT)/system/etc/recovery.fstab $(TARGET_RECOVERY_ROOT_OUT)/system/etc/recovery.fstab.exynos7904; \
     cp -f $(TARGET_RECOVERY_ROOT_OUT)/system/etc/recovery.fstab $(TARGET_RECOVERY_ROOT_OUT)/system/etc/fstab.exynos7904; \
-    cp -f $(TARGET_RECOVERY_ROOT_OUT)/system/etc/recovery.fstab $(TARGET_RECOVERY_ROOT_OUT)/system/etc/fstab;
+    cp -f $(TARGET_RECOVERY_ROOT_OUT)/system/etc/recovery.fstab $(TARGET_RECOVERY_ROOT_OUT)/system/etc/fstab; \
+    rm -f $(TARGET_RECOVERY_ROOT_OUT)/system/bin/nano $(TARGET_RECOVERY_ROOT_OUT)/system/lib64/libncurses_recovery.so; \
+    rm -rf $(TARGET_RECOVERY_ROOT_OUT)/system/etc/nano $(TARGET_RECOVERY_ROOT_OUT)/system/etc/terminfo/x;
+
+# The isolated hardware-check image opts into a storage-isolated Recovery loop.
+ifeq ($(WISDOM_RECOVERY_DIAGNOSTIC),true)
+BOARD_RECOVERY_IMAGE_PREPARE += \
+    grep -q '^ro.wisdom.recovery.diagnostic=' $(TARGET_RECOVERY_ROOT_OUT)/prop.default || echo 'ro.wisdom.recovery.diagnostic=1' >> $(TARGET_RECOVERY_ROOT_OUT)/prop.default;
+else
+BOARD_RECOVERY_IMAGE_PREPARE += \
+    sed -i '/^ro.wisdom.recovery.diagnostic=/d' $(TARGET_RECOVERY_ROOT_OUT)/prop.default;
+endif
 
 # Sepolicy
 BOARD_SEPOLICY_TEE_FLAVOR := mobicore

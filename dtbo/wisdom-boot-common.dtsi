@@ -5,7 +5,6 @@
 	compatible = "samsung,WISDOM SEA OPEN 01", "samsung,EXYNOS7904";
 	dtbo-hw_rev = <3>;
 	dtbo-hw_rev_end = <255>;
-
 };
 
 &{/} {
@@ -28,6 +27,11 @@
 		hs_tune11 { tune_name = "enable_user_imp"; tune_value = <0x0 0x0>; };
 		hs_tune12 { tune_name = "is_phyclock"; tune_value = <0x1 0x1>; };
 	};
+};
+
+&{/aliases} {
+	/* 5.10 MMC core uses mmcN aliases. Keep the stock mshc0 alias too. */
+	mmc0 = "/dwmmc0@13500000";
 };
 
 &dwmmc_0 {

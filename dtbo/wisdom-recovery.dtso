@@ -40,3 +40,7 @@
 &idma_vg0 {
 	status = "disabled";
 };
+
+&{/usim_det} {
+	status = "disabled";
+};

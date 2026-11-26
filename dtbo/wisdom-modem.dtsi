@@ -418,3 +418,11 @@
 		reg = <0 0xfcc00000 0x2000000>;
 	};
 };
+
+&{/usim_det} {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&sim0_det_gpio>;
+	mif,num_of_usim_det = <1>;
+	mif,usim-det0-gpio = <&gpa2 6 0>;
+};

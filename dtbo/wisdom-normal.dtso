@@ -7,6 +7,7 @@
 /include/ "wisdom-display.dtsi"
 /include/ "wisdom-input.dtsi"
 /include/ "wisdom-thermal.dtsi"
+/include/ "wisdom-power.dtsi"
 
 &{/} {
 	usb_notifier {

@@ -157,9 +157,9 @@ BOARD_BOOT_HEADER_VERSION := 1
 BOARD_KERNEL_CMDLINE := androidboot.hardware=exynos7904 firmware_class.path=/vendor/firmware
 
 # DTBO
-# Keep the existing standalone DTBO until a 5.10 normal-boot overlay has
-# passed Wisdom display binding and handoff validation.
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
+# Android installs this source-built table to the standalone DTBO partition.
+WISDOM_NORMAL_DTBO_IMAGE := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-normal.dtbo.img
+BOARD_PREBUILT_DTBOIMAGE := $(WISDOM_NORMAL_DTBO_IMAGE)
 
 # This headless, peripheral-mode overlay is embedded in recovery only.
 WISDOM_RECOVERY_DTBO_IMAGE := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-recovery.dtbo.img

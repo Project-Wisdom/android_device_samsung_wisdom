@@ -11,7 +11,6 @@ WISDOM_RECOVERY_DTBO_SRC := $(DEVICE_PATH)/dtbo/wisdom-recovery.dtso
 WISDOM_RECOVERY_DTBO_PAYLOAD := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-recovery.dtbo
 WISDOM_NORMAL_DTBO_SRC := $(DEVICE_PATH)/dtbo/wisdom-normal.dtso
 WISDOM_NORMAL_DTBO_PAYLOAD := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-normal.dtbo
-WISDOM_NORMAL_DTBO_IMAGE := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-normal.dtbo.img
 WISDOM_DTBO_COMMON := $(DEVICE_PATH)/dtbo/wisdom-boot-common.dtsi
 WISDOM_DTBO_DISPLAY := $(DEVICE_PATH)/dtbo/wisdom-display.dtsi
 WISDOM_DTBO_INPUT := $(DEVICE_PATH)/dtbo/wisdom-input.dtsi
@@ -37,8 +36,6 @@ $(WISDOM_RECOVERY_DTBO_IMAGE) $(WISDOM_NORMAL_DTBO_IMAGE):
 	$(hide) $(WISDOM_MKDTIMG) create $@ --page_size=2048 --id=0 --rev=0 --custom0=3 --custom1=255 --custom2=0 --custom3=0 $<
 	@echo "Made Wisdom DTBO image: $@"
 
-# Keep the normal-boot table available for validation while the remaining
-# board bindings are ported. The ROM still uses its existing DTBO selection.
 .PHONY: wisdom-normal-dtbo
 wisdom-normal-dtbo: $(WISDOM_NORMAL_DTBO_IMAGE)
 

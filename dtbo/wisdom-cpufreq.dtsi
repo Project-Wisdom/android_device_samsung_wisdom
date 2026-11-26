@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&{/cpufreq} {
+	compatible = "samsung,wisdom-acpm-cpufreq";
+};
+
+/* Wisdom's effective Cortex-A73 limit and CPU-to-MIF constraints. */
+&{/cpufreq/domain@1} {
+	max-freq = <1768000>;
+
+	dm-constraints {
+		mif-perf {
+			table = <1768000 1794000>,
+				<1664000 1539000>,
+				<1560000 1539000>,
+				<1352000 1352000>,
+				<1144000 1014000>,
+				<936000 546000>,
+				<728000 420000>;
+		};
+	};
+};
+
+&cpu0 {
+	#cooling-cells = <2>;
+};
+
+&cpu6 {
+	#cooling-cells = <2>;
+};

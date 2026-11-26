@@ -7,6 +7,7 @@
 /include/ "wisdom-display.dtsi"
 /include/ "wisdom-input.dtsi"
 /include/ "wisdom-thermal.dtsi"
+/include/ "wisdom-cpufreq.dtsi"
 /include/ "wisdom-power.dtsi"
 /include/ "wisdom-sdcard.dtsi"
 /include/ "wisdom-modem.dtsi"

@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&{/} {
+	#address-cells = <2>;
+	#size-cells = <1>;
+
+	/* The stock BIG and LITTLE descriptions share one physical TMU. */
+	wisdom_tmu: thermal-sensor@10070000 {
+		compatible = "samsung,exynos7885-tmu-bank";
+		reg = <0 0x10070000 0x400>, <0 0x10074000 0x400>;
+		#thermal-sensor-cells = <1>;
+	};
+};
+
+&tmuctrl_0 {
+	status = "disabled";
+};
+
+&tmuctrl_1 {
+	status = "disabled";
+};
+
+&tmuctrl_2 {
+	status = "disabled";
+};
+
+&big_thermal {
+	thermal-sensors = <&wisdom_tmu 0>;
+};
+
+&little_thermal {
+	thermal-sensors = <&wisdom_tmu 1>;
+	/* The 5.10 bank uses the same polling interval as BIG. */
+	polling-delay = <1000>;
+	polling-delay-passive = <1000>;
+};
+
+&g3d_thermal {
+	thermal-sensors = <&wisdom_tmu 2>;
+	polling-delay = <1000>;
+	polling-delay-passive = <1000>;
+};
+
+/* Preserve the stock 115 C temperature and make it a Linux shutdown trip. */
+&big_hot {
+	type = "critical";
+};
+
+&little_hot {
+	type = "critical";
+};
+
+&g3d_hot {
+	type = "critical";
+};

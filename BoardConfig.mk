@@ -59,7 +59,7 @@ TARGET_NO_RADIOIMAGE := true
 # The shape follows the maintained Exynos9610/9611 configuration, with the
 # kernel and codec capabilities adjusted to the SM-P205 stock 4.4 baseline.
 
-TARGET_LINUX_KERNEL_VERSION := 4.4
+TARGET_LINUX_KERNEL_VERSION := 5.10
 # samsung_slsi-linaro has no dedicated exynos7904 graphics platform. Exynos7904
 # belongs to the 7885 family, and the maintained HWC/gralloc headers are under
 # the exynos7885 profile.
@@ -140,28 +140,30 @@ BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_SPECIFIC_HEADER_PATH := $(DEVICE_PATH)/include
 
 # Kernel
-BOARD_KERNEL_IMAGE_NAME := Image-dtb
+BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 2048
 TARGET_KERNEL_SOURCE := kernel/samsung/wisdom
+# This 5.10 Kbuild derives Clang's target from CROSS_COMPILE; the Lineage
+# CLANG_TRIPLE argument alone is not consumed by this kernel's Makefile.
+KERNEL_CROSS_COMPILE := CROSS_COMPILE=aarch64-linux-gnu-
 TARGET_KERNEL_ADDITIONAL_FLAGS += LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip
-TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument"
 KERNEL_SUPPORTS_LLVM_TOOLS := true
 TARGET_KERNEL_OPTIONAL_LD := true
-# Rescue fallback. The normal build selects the source kernel.
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
 TARGET_KERNEL_CONFIG := wisdom_defconfig
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
-TARGET_CUSTOM_DTBTOOL := dtbhtoolExynos
 BOARD_BOOT_HEADER_VERSION := 1
 BOARD_KERNEL_CMDLINE := androidboot.hardware=exynos7904 firmware_class.path=/vendor/firmware
 
 # DTBO
-# The recovery-compatible Wisdom DTBO also supplies the standalone DTBO image.
-# Its speaker route uses the runtime `tfa98xx-aif-9-34` widget.
+# Keep the existing standalone DTBO until a 5.10 normal-boot overlay has
+# passed Wisdom display binding and handoff validation.
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
-BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
+
+# This headless, peripheral-mode overlay is embedded in recovery only.
+WISDOM_RECOVERY_DTBO_IMAGE := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-recovery.dtbo.img
+BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(WISDOM_RECOVERY_DTBO_IMAGE)
 
 # HIDL
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml

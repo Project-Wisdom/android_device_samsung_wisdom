@@ -1,0 +1,112 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+
+/dts-v1/;
+/plugin/;
+
+/* Recovery-only table for hardware revisions 3-255. */
+/* The SM-P205 UART1 compatible and clock mapping do not match the pinned
+ * 5.10 serial/clock drivers. Leave UART1 unchanged until its clock path is
+ * ported and verified. */
+/ {
+	compatible = "samsung,WISDOM SEA OPEN 01", "samsung,EXYNOS7904";
+	dtbo-hw_rev = <3>;
+	dtbo-hw_rev_end = <255>;
+
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			model = "Samsung WISDOM SEA OPEN 00 board based on EXYNOS7904";
+
+			wisdom_usb_hs_tune: wisdom-usb-hs-tune {
+				hs_tune_cnt = <12>;
+
+				/* Values follow the existing SM-P205 USB PHY tuning. */
+				hs_tune1 { tune_name = "tx_vref"; tune_value = <0xf 0xa>; };
+				hs_tune2 { tune_name = "tx_pre_emp"; tune_value = <0x3 0x3>; };
+				hs_tune3 { tune_name = "tx_pre_emp_plus"; tune_value = <0x0 0x0>; };
+				hs_tune4 { tune_name = "tx_res"; tune_value = <0x3 0x3>; };
+				hs_tune5 { tune_name = "tx_rise"; tune_value = <0x3 0x3>; };
+				hs_tune6 { tune_name = "tx_hsxv"; tune_value = <0x3 0x3>; };
+				hs_tune7 { tune_name = "tx_fsls"; tune_value = <0x3 0x3>; };
+				hs_tune8 { tune_name = "rx_sqrx"; tune_value = <0x7 0x7>; };
+				hs_tune9 { tune_name = "compdis"; tune_value = <0x7 0x7>; };
+				hs_tune10 { tune_name = "otg"; tune_value = <0x2 0x2>; };
+				hs_tune11 { tune_name = "enable_user_imp"; tune_value = <0x0 0x0>; };
+				hs_tune12 { tune_name = "is_phyclock"; tune_value = <0x1 0x1>; };
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/dwmmc0@13500000";
+		__overlay__ {
+			status = "okay";
+			bus-width = <8>;
+			non-removable;
+			max-frequency = <52000000>;
+			samsung,dw-mshc-ciu-div = <3>;
+			samsung,dw-mshc-sdr-timing = <3 0 4 0>;
+			samsung,dw-mshc-ddr-timing = <3 0 4 2>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&sd0_clk &sd0_cmd &sd0_bus1 &sd0_bus4 &sd0_bus8>;
+		};
+	};
+
+	fragment@2 {
+		target-path = "/usb@13600000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target-path = "/usb@13600000/dwc3";
+		__overlay__ {
+			/* Recovery needs a fixed gadget role for USB diagnostics. */
+			dr_mode = "peripheral";
+			maximum-speed = "high-speed";
+			snps,quirk-frame-length-adjustment = <0x20>;
+		};
+	};
+
+	fragment@4 {
+		target-path = "/phy@135D0000";
+		__overlay__ {
+			status = "okay";
+			hs_tune_param = <&wisdom_usb_hs_tune>;
+		};
+	};
+
+	/* The SM-P205 recovery tree enables these display blocks but has no Wisdom
+	 * lcd_info. Keep the recovery headless until panel data, IRQs, clocks,
+	 * and framebuffer handover are validated together. */
+	fragment@5 {
+		target-path = "/dsim@0x14870000";
+		__overlay__ { status = "disabled"; };
+	};
+
+	fragment@6 {
+		target-path = "/decon_f@0x14860000";
+		__overlay__ { status = "disabled"; };
+	};
+
+	fragment@7 {
+		target-path = "/dpp@0x148B1000";
+		__overlay__ { status = "disabled"; };
+	};
+
+	fragment@8 {
+		target-path = "/dpp@0x148B2000";
+		__overlay__ { status = "disabled"; };
+	};
+
+	fragment@9 {
+		target-path = "/dpp@0x148B3000";
+		__overlay__ { status = "disabled"; };
+	};
+
+	fragment@10 {
+		target-path = "/dpp@0x148B4000";
+		__overlay__ { status = "disabled"; };
+	};
+};

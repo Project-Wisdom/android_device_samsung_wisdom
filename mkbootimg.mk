@@ -3,6 +3,24 @@
 
 # Build Samsung-compatible v1 boot and recovery images for SM-P205.
 
+# The custom recovery rule below replaces core's `recoveryimage-deps` edge.
+# Keep the generated recovery DTBO table as an explicit prerequisite.
+RECOVERYIMAGE_EXTRA_DEPS += $(BOARD_PREBUILT_RECOVERY_DTBOIMAGE)
+
+WISDOM_RECOVERY_DTBO_SRC := $(DEVICE_PATH)/dtbo/wisdom-recovery.dtso
+WISDOM_RECOVERY_DTBO_PAYLOAD := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-recovery.dtbo
+WISDOM_RECOVERY_DTBO_DTC := $(TOP)/prebuilts/kernel-build-tools/linux-x86/bin/dtc
+WISDOM_RECOVERY_MKDTIMG := $(TOP)/prebuilts/kernel-build-tools/linux-x86/bin/mkdtimg
+
+$(WISDOM_RECOVERY_DTBO_PAYLOAD): $(WISDOM_RECOVERY_DTBO_SRC) $(WISDOM_RECOVERY_DTBO_DTC)
+	@mkdir -p $(dir $@)
+	$(hide) $(WISDOM_RECOVERY_DTBO_DTC) -@ -Wno-chosen_node_is_root -I dts -O dtb -o $@ $<
+
+$(WISDOM_RECOVERY_DTBO_IMAGE): $(WISDOM_RECOVERY_DTBO_PAYLOAD) $(WISDOM_RECOVERY_MKDTIMG)
+	@mkdir -p $(dir $@)
+	$(hide) $(WISDOM_RECOVERY_MKDTIMG) create $@ --page_size=2048 --id=0 --rev=0 --custom0=3 --custom1=255 --custom2=0 --custom3=0 $(WISDOM_RECOVERY_DTBO_PAYLOAD)
+	@echo "Made Wisdom recovery DTBO image: $@"
+
 ifeq ($(strip $(BOARD_KERNEL_SEPARATED_DT)),true)
 ifneq ($(strip $(BOARD_KERNEL_PREBUILT_DT)),true)
 ifeq ($(strip $(BUILD_TINY_ANDROID)),true)

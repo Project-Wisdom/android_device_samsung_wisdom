@@ -13,7 +13,10 @@ behavior.
 - Model: SM-P205
 - DerpFest 17 product/lunch target: `lineage_wisdom` / `lineage_wisdom-cp2a-userdebug`
 - Upstream community codename: `wisdom`
-- Product/device assert aliases: `p205,wisdom,wisdomx`
+- Product/device assert strings: `wisdom` is canonical. `p205` and `wisdomx`
+  remain accepted only as OTA compatibility aliases for previously released
+  builds that may still report those values; generated product identity stays
+  `wisdom`. The model name `SM-P205` remains the immutable Samsung model ID.
 
 ## Platform
 
@@ -27,9 +30,18 @@ behavior.
 - The device extraction list records SM-P205 Android 11 firmware
   `P205DXS6CWA2`. The platform list also contains inherited universal7904
   blobs and local fixups. See the extraction lists for source paths.
-- Normal ROM builds use the source 4.4.302 kernel and `wisdom_defconfig`.
-  `prebuilt/Image` is the rescue fallback. The recovery-compatible
-  `prebuilt/recovery_dtbo` supplies both the standalone and recovery DTBO.
+- The production `17` branch uses the source 4.4.302 kernel and
+  `wisdom_defconfig`. The isolated `wisdom-linux-5.10` experiment uses the
+  LineageOS universal7904 5.10 source at a pinned upstream commit and its own
+  `wisdom_defconfig`. It builds a recovery-only DTBO from
+  `dtbo/wisdom-recovery.dtso`; the embedded table configures eMMC timings and
+  USB peripheral mode, leaves UART1 unchanged, and disables DSIM, DECON, and all
+  four DPP nodes until Wisdom display bindings, IRQs, clocks, and framebuffer
+  handover are validated together. The standalone `dtbo.img` retains the
+  normalized 4.4 prebuilt and is not validated for Linux 5.10 normal boot. The
+  experimental 5.10 `boot.img` is a packaging artifact until a distinct
+  normal-boot overlay and display path pass review. Display, touch, eMMC runtime,
+  recovery ADB, and full vendor ABI support remain unverified on hardware.
 - Native DerpFest recovery uses `rootdir/etc/fstab.recovery`.
   Android and recovery fstab files both specify ext4 userdata with FBE v1.
 - Bluetooth bring-up is enabled through the Samsung SLSI H4 vendor library and

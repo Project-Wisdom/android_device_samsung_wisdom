@@ -7,6 +7,7 @@ set_prop(vendor_init, vendor_thermal_prop)
 set_prop(vendor_init, vendor_power_prop)
 get_prop(vendor_init, vendor_radio_prop)
 
+allow vendor_init proc_min_free_kbytes:file w_file_perms;
 allow vendor_init proc_swapiness:file write;
 allow vendor_init system_data_file:dir { ioctl open read add_name };
 allow vendor_init tmpfs:dir { add_name write };

@@ -1,0 +1,3 @@
+# Suppress benign boot-time probe of persist.bootanim.color1 from platform_app;
+# Wisdom disables custom boot animation, and granting set violates system_restricted_prop.
+dontaudit platform_app bootanim_system_prop:property_service set;

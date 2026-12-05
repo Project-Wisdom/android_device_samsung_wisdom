@@ -54,7 +54,7 @@
                 "NAN",
                 "NAN",
                 "NAN",
-                "60.0",
+                60.0,
                 "NAN"
             ],
             "HotHysteresis": [
@@ -67,8 +67,7 @@
                 0.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001,
-            "Monitor": true
+            "Multiplier": 0.001
         },
         {
             "Name": "battery",
@@ -84,6 +83,101 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001
+        },
+        {
+            "Name": "sec-ap-thermistor",
+            "Type": "SOC",
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "sec-pa-thermistor",
+            "Type": "POWER_AMPLIFIER",
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "sec-bk-thermistor",
+            "Type": "SKIN",
+            "Hidden": true,
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "VIRTUAL-SKIN",
+            "Type": "SKIN",
+            "VirtualSensor": true,
+            "Combination": [
+                "sec-bk-thermistor"
+            ],
+            "Coefficient": [
+                1.0
+            ],
+            "Formula": "MAXIMUM",
+            "HotThreshold": [
+                "NAN",
+                42.0,
+                45.0,
+                48.0,
+                51.0,
+                54.0,
+                60.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "TimeResolution": 1000,
+            "LogLevel": 1,
+            "SendCallback": true,
+            "SendPowerHint": true,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "thermal-cpufreq-0",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "CdevRequest": "thermal-cpufreq-1",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "CdevRequest": "thermal-gpufreq-0",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1
+                    ]
+                }
+            ]
         }
     ],
     "CoolingDevices": [

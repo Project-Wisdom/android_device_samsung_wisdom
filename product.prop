@@ -7,3 +7,10 @@ ro.lmk.use_psi=true
 
 # Stylus
 persist.debug.input.force_enable_stylus_pointer_icon=true
+
+# ART madvise limits (3GB RAM: avoid aggressive 100 MiB odex/vdex MADV_WILLNEED readahead)
+dalvik.vm.madvise.odexfile.size=8388608
+dalvik.vm.madvise.vdexfile.size=4194304
+
+# Input latency (ZT7548 121Hz touch; eliminate 5ms RESAMPLE_LATENCY)
+ro.input.resampling=0

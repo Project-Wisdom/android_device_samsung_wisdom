@@ -23,81 +23,71 @@
             "ResetOnInit": true
         },
         {
-            "Name": "HMPSelectiveBoostPulse",
-            "Path": "/sys/kernel/hmp/selective_boostpulse",
+            "Name": "CPULittleClusterMaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
             "Values": [
-                "1400000",
-                "1000000",
-                "700000",
-                "350000",
+                "902000",
+                "1144000",
+                "1352000",
+                "1482000",
+                "1586000"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterMaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu6/cpufreq/scaling_max_freq",
+            "Values": [
+                "936000",
+                "1144000",
+                "1352000",
+                "1560000",
+                "1768000"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "TAUClampMin",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+            "Values": [
+                "45",
+                "30",
+                "20",
+                "10",
                 "0"
             ],
             "DefaultIndex": 4,
-            "ResetOnInit": false,
-            "AllowFailure": true
-        },
-        {
-            "Name": "TASchedtuneBoost",
-            "Path": "/dev/stune/top-app/schedtune.boost",
-            "Values": [
-                "30",
-                "10"
-            ],
-            "DefaultIndex": 1,
             "ResetOnInit": true,
             "AllowFailure": true
         },
         {
             "Name": "GPUMinFreq",
-            "Path": "/sys/kernel/gpu/gpu_min_clock",
+            "Path": "/sys/devices/platform/11500000.mali/dvfs_min_lock",
             "Values": [
-                "1001000",
                 "845000",
                 "676000",
-                "343000"
+                "545000",
+                "0"
             ],
             "DefaultIndex": 3,
-            "ResetOnInit": true
+            "ResetOnInit": true,
+            "AllowFailure": true
         },
         {
-            "Name": "CPULittleClusterIOIsBusy",
-            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy",
+            "Name": "GPUMaxFreq",
+            "Path": "/sys/devices/platform/11500000.mali/dvfs_max_lock",
             "Values": [
-                "0",
-                "1"
+                "343000",
+                "450000",
+                "545000",
+                "676000",
+                "0"
             ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "CPUBoostPulse",
-            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "CPUBigClusterIOIsBusy",
-            "Path": "/sys/devices/system/cpu/cpu6/cpufreq/interactive/io_is_busy",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "CPUBigBoostPulse",
-            "Path": "/sys/devices/system/cpu/cpu6/cpufreq/interactive/boostpulse",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
+            "DefaultIndex": 4,
+            "ResetOnInit": true,
+            "AllowFailure": true
         },
         {
             "Name": "TouchscreenEnable",
@@ -107,7 +97,8 @@
                 "0"
             ],
             "DefaultIndex": 1,
-            "ResetOnInit": false
+            "ResetOnInit": false,
+            "AllowFailure": true
         },
         {
             "Name": "DoubleTapToWakeEnable",
@@ -117,7 +108,9 @@
                 "aot_enable,1"
             ],
             "DefaultIndex": 0,
-            "ResetOnInit": false
+            "ResetOnInit": false,
+            "WriteOnly": true,
+            "AllowFailure": true
         },
         {
             "Name": "SPenWakeEnable",
@@ -127,7 +120,32 @@
                 "1"
             ],
             "DefaultIndex": 0,
-            "ResetOnInit": false
+            "ResetOnInit": false,
+            "WriteOnly": true,
+            "AllowFailure": true
+        },
+        {
+            "Name": "OTHER",
+            "Paths": [
+                "<AdpfConfig>:OTHER"
+            ],
+            "Values": [
+                "ADPF_DEFAULT"
+            ],
+            "DefaultIndex": 0,
+            "Type": "Event"
+        },
+        {
+            "Name": "SURFACEFLINGER",
+            "Paths": [
+                "<AdpfConfig>:SURFACEFLINGER"
+            ],
+            "Values": [
+                "ADPF_SF",
+                "ADPF_DEFAULT"
+            ],
+            "DefaultIndex": 0,
+            "Type": "Event"
         }
     ],
     "Actions": [
@@ -150,45 +168,15 @@
         },
         {
             "PowerHint": "WISDOM_INTERACTION",
-            "Node": "HMPSelectiveBoostPulse",
-            "Duration": 1,
-            "Value": "1400000"
-        },
-        {
-            "PowerHint": "WISDOM_INTERACTION",
-            "Node": "TASchedtuneBoost",
+            "Node": "TAUClampMin",
             "Duration": 1400,
-            "Value": "30"
+            "Value": "45"
         },
         {
             "PowerHint": "WISDOM_INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 1400,
-            "Value": "1001000"
-        },
-        {
-            "PowerHint": "WISDOM_INTERACTION",
-            "Node": "CPULittleClusterIOIsBusy",
-            "Duration": 1400,
-            "Value": "1"
-        },
-        {
-            "PowerHint": "WISDOM_INTERACTION",
-            "Node": "CPUBoostPulse",
-            "Duration": 1400,
-            "Value": "1"
-        },
-        {
-            "PowerHint": "WISDOM_INTERACTION",
-            "Node": "CPUBigBoostPulse",
-            "Duration": 1400,
-            "Value": "1"
-        },
-        {
-            "PowerHint": "WISDOM_INTERACTION",
-            "Node": "CPUBigClusterIOIsBusy",
-            "Duration": 1400,
-            "Value": "1"
+            "Value": "845000"
         },
         {
             "PowerHint": "LAUNCH",
@@ -206,19 +194,13 @@
             "PowerHint": "LAUNCH",
             "Node": "GPUMinFreq",
             "Duration": 1000,
-            "Value": "1001000"
+            "Value": "845000"
         },
         {
             "PowerHint": "LAUNCH",
-            "Node": "TASchedtuneBoost",
+            "Node": "TAUClampMin",
             "Duration": 1000,
             "Value": "30"
-        },
-        {
-            "PowerHint": "LAUNCH",
-            "Node": "HMPSelectiveBoostPulse",
-            "Duration": 1,
-            "Value": "1000000"
         },
         {
             "PowerHint": "DOUBLE_TAP_TO_WAKE",
@@ -237,6 +219,142 @@
             "Node": "TouchscreenEnable",
             "Duration": 0,
             "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "676000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "TAUClampMin",
+            "Duration": 100,
+            "Value": "45"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_MODERATE",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1482000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_MODERATE",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1560000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_MODERATE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "676000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_SEVERE",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1352000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_SEVERE",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1352000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_SEVERE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "545000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1144000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1144000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "450000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "902000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "936000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "343000"
+        }
+    ],
+    "AdpfConfig": [
+        {
+            "Name": "ADPF_DEFAULT",
+            "PID_On": true,
+            "PID_Po": 4.0,
+            "PID_Pu": 1.5,
+            "PID_I": 0.001,
+            "PID_I_Init": 100,
+            "PID_I_High": 512,
+            "PID_I_Low": -120,
+            "PID_Do": 200.0,
+            "PID_Du": 0.0,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "UclampMin_On": true,
+            "UclampMin_Init": 128,
+            "UclampMin_LoadUp": 450,
+            "UclampMin_LoadReset": 450,
+            "UclampMin_High": 640,
+            "UclampMin_Low": 0,
+            "ReportingRateLimitNs": 8333333,
+            "TargetTimeFactor": 1.0,
+            "StaleTimeFactor": 10.0,
+            "GpuBoost": false
+        },
+        {
+            "Name": "ADPF_SF",
+            "PID_On": true,
+            "PID_Po": 3.5,
+            "PID_Pu": 1.0,
+            "PID_I": 0.001,
+            "PID_I_Init": 128,
+            "PID_I_High": 384,
+            "PID_I_Low": -120,
+            "PID_Do": 200.0,
+            "PID_Du": 0.0,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "UclampMin_On": true,
+            "UclampMin_Init": 160,
+            "UclampMin_LoadUp": 450,
+            "UclampMin_LoadReset": 450,
+            "UclampMin_High": 512,
+            "UclampMin_Low": 0,
+            "ReportingRateLimitNs": 8333333,
+            "TargetTimeFactor": 1.0,
+            "StaleTimeFactor": 10.0,
+            "GpuBoost": false
         }
     ]
 }

@@ -16,16 +16,18 @@ on init
 
     ## SCSC WLAN
     # SD-755: Increase default socket rx buffer limit
-    write /proc/sys/net/core/rmem_default 4194304
-    write /proc/sys/net/core/rmem_max 327680
+    write /proc/sys/net/core/rmem_default 327680
+    write /proc/sys/net/core/rmem_max 4194304
 
 
     ## SCSC BT
     chown bluetooth bluetooth /sys/module/scsc_bt/parameters/bluetooth_address
 
 on late-fs
-    # SurfaceFlinger starts before the later on-boot cpuset expansion.
-    # Give its HighPerformance profile the final foreground mask at launch.
+    # SurfaceFlinger starts before the later on-boot cpuset expansion; its main
+    # thread and RenderEngine join foreground via SFMainPolicy/SFRenderEnginePolicy,
+    # so keep both top-app and foreground on 0-7 and let EAS+ADPF govern big cores.
+    write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
 
     # Start services for Boot Animation
@@ -299,112 +301,48 @@ on boot
     chmod 0664 /sys/devices/platform/11500000.mali/dvfs_min_lock
     chown radio system /sys/devices/platform/11500000.mali/dvfs_max_lock
     chmod 0664 /sys/devices/platform/11500000.mali/dvfs_max_lock
-    # Shorten Mali DVFS sampling window (up/down/utilization) from DT default.
-    write /sys/devices/platform/11500000.mali/polling_speed 16
 
-    # Change permission for interactive governor
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_slack
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_slack
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/boost
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/boost
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/input_boost
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/input_boost
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse_duration
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse_duration
-    chown root system /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
-    chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
-    # HZ=250: keep the governor sampling period aligned to four jiffies.
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate 16000
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_slack 20000
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time 40000
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq 1144000
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load 89
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads "75 1248000:85"
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay "19000 1248000:39000"
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse_duration 40000
+    # Linux 5.10 schedutil & uclamp tuning (m20-acpm uses synchronous 500us polled IPC;
+    # keep rate_limit_us at 4000us so RT sugov does not thrash ACPM mailbox)
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us 4000
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/rate_limit_us 4000
+    chown system system /dev/cpuctl/top-app/cpu.uclamp.min
+    chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.min
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
 
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/timer_rate
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/timer_rate
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/timer_slack
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/timer_slack
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/min_sample_time
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/min_sample_time
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/hispeed_freq
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/hispeed_freq
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/target_loads
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/target_loads
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/go_hispeed_load
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/go_hispeed_load
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/above_hispeed_delay
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/above_hispeed_delay
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/boost
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/boost
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/boostpulse
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/boostpulse
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/input_boost
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/input_boost
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/boostpulse_duration
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/boostpulse_duration
-    chown root system /sys/devices/system/cpu/cpu6/cpufreq/interactive/io_is_busy
-    chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/interactive/io_is_busy
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/hispeed_freq 1144000
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/target_loads 80
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/above_hispeed_delay "19000 1352000:39000"
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/timer_rate 16000
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/timer_slack 20000
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/min_sample_time 40000
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/go_hispeed_load 89
-    write /sys/devices/system/cpu/cpu6/cpufreq/interactive/boostpulse_duration 40000
+    # Bound background / dex2oat / system-background CPU shares and uclamp ceiling
+    write /dev/cpuctl/background/cpu.shares 256
+    write /dev/cpuctl/background/cpu.uclamp.max 35
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 50
+    write /dev/cpuctl/system-background/cpu.shares 512
+    write /dev/cpuctl/system-background/cpu.uclamp.max 50
 
-# For CPUSET(7885)   0-3, 4-5, 6-7
+    # Conservative low-memory reserve floor after THP removal
+    write /proc/sys/vm/min_free_kbytes 16384
+
+# For CPUSET (Exynos 7904: 0-5 A53 little, 6-7 A73 big)
     chown system system /dev/cpuset/top-app/cpus
     chown system system /dev/cpuset/foreground/cpus
+    chown system system /dev/cpuset/foreground_window/cpus
+    chown system system /dev/cpuset/camera-daemon/cpus
+    chown system system /dev/cpuset/restricted/cpus
     chown system system /dev/cpuset/background/cpus
     chown system system /dev/cpuset/system-background/cpus
     chmod 664 /dev/cpuset/top-app/cpus
     chmod 664 /dev/cpuset/foreground/cpus
+    chmod 664 /dev/cpuset/foreground_window/cpus
+    chmod 664 /dev/cpuset/camera-daemon/cpus
+    chmod 664 /dev/cpuset/restricted/cpus
     chmod 664 /dev/cpuset/background/cpus
     chmod 664 /dev/cpuset/system-background/cpus
     write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground_window/cpus 0-7
+    write /dev/cpuset/camera-daemon/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/restricted/cpus 0-7
+    write /dev/cpuset/system-background/cpus 0-5
     write /dev/cpuset/background/cpus 0-1
-    write /dev/cpuset/system-background/cpus 0-3
-
-# For Selective boost
-    write /dev/cpuset/top-app/selective_boost 1
-    write /dev/cpuset/foreground/selective_boost 1
-    write /dev/cpuset/cameraserver/selective_boost 1
-
-# Android SchedTune groups
-    chown root system /dev/stune/foreground/schedtune.boost
-    chown root system /dev/stune/foreground/schedtune.prefer_idle
-    chown root system /dev/stune/top-app/schedtune.boost
-    chown root system /dev/stune/top-app/schedtune.prefer_idle
-    chmod 0664 /dev/stune/foreground/schedtune.boost
-    chmod 0664 /dev/stune/foreground/schedtune.prefer_idle
-    chmod 0664 /dev/stune/top-app/schedtune.boost
-    chmod 0664 /dev/stune/top-app/schedtune.prefer_idle
-    write /dev/stune/foreground/schedtune.boost 0
-    write /dev/stune/foreground/schedtune.prefer_idle 1
-    write /dev/stune/top-app/schedtune.boost 10
-    write /dev/stune/top-app/schedtune.prefer_idle 1
-
-# For Prio Pinning
-    write /dev/cpuset/top-app/prio_pinning 1
 
 
 # Permission for UART SWITCH
@@ -418,7 +356,7 @@ on fs
     mount_all /vendor/etc/fstab.${ro.hardware} --early
     # We need to seperate mounting SEC_EFS partition from fstab file due to GSI image loading case
     wait /dev/block/platform/13500000.dwmmc0/by-name/sec_efs
-    mount ext4 /dev/block/platform/13500000.dwmmc0/by-name/sec_efs /efs nosuid nodev noatime noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic
+    mount ext4 /dev/block/platform/13500000.dwmmc0/by-name/sec_efs /efs nosuid nodev noatime noauto_da_alloc,journal_checksum,data=ordered,errors=panic
 
     restorecon_recursive /mnt/vendor/efs
     restorecon_recursive /mnt/vendor/persist
@@ -553,6 +491,7 @@ service init_sensor_factory /vendor/bin/init_sensor_factory
     disabled
 
 on property:sys.boot_completed=1
+    write /sys/block/zram0/comp_algorithm lz4
     swapon_all /vendor/etc/fstab.enableswap
     setprop vendor.powerhal.init 1
 

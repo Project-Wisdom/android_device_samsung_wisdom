@@ -7,13 +7,13 @@
           "Name": "JoinCgroup",
           "Params": {
             "Controller": "cpuset",
-            "Path": "foreground"
+            "Path": "top-app"
           }
         },
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
+            "Controller": "cpu",
             "Path": "foreground"
           }
         }
@@ -32,11 +32,23 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
+            "Controller": "cpu",
             "Path": "top-app"
           }
         }
       ]
+    },
+    {
+      "Name": "SCHED_QOS_SENSITIVE_EXTREME",
+      "Actions": []
+    },
+    {
+      "Name": "SCHED_QOS_SENSITIVE_STANDARD",
+      "Actions": []
+    },
+    {
+      "Name": "SCHED_QOS_NONE",
+      "Actions": []
     }
   ]
 }

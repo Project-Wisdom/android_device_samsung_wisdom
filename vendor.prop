@@ -57,10 +57,18 @@ ro.vendor.radio.default_network_by=telephony.prop_9
 ro.soc.manufacturer=Samsung
 ro.soc.model=Exynos 7904
 
+## Power HAL
+vendor.powerhal.disp.idle_support=false
+
 ## Surfaceflinger
 debug.sf.latch_unsignaled=0
 debug.sf.auto_latch_unsignaled=1
+debug.sf.enable_adpf_cpu_hint=true
+ro.surface_flinger.uclamp.min=450
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+
+## HWUI
+debug.hwui.use_hint_manager=true
 
 ## Vibrator HAL
 ro.vendor.vibrator_hal.click_duration=50

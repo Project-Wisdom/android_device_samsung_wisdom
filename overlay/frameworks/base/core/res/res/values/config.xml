@@ -157,6 +157,9 @@
     <!-- Avoid pinning around 150MB of files on 3GB RAM devices. -->
     <string-array translatable="false" name="config_defaultPinnerServiceFiles" />
 
+    <!-- Cap Home APK pinning to 32 MiB (down from 60 MiB default) on 3GB RAM. -->
+    <integer name="config_pinnerHomePinBytes">33554432</integer>
+
     <!-- The RadioAccessFamilies supported by the device.
          Empty is viewed as "all".  Only used on devices which
          don't support RIL_REQUEST_GET_RADIO_CAPABILITY
@@ -251,4 +254,7 @@
 
     <!-- Flag indicating whether to show Stylus pointer icon for S-Pen. -->
     <bool name="config_enableStylusPointerIcon">true</bool>
+
+    <!-- Disable expanded volume/power surface blurs on Exynos 7904 Mali-G71 MP2. -->
+    <bool name="config_enableBlurExpansion">false</bool>
 </resources>

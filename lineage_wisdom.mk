@@ -20,23 +20,27 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 # Inherit device configuration
 $(call inherit-product, device/samsung/wisdom/device.mk)
 
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+# CAM-01: Exynos 7904 prebuilt 4.4 camera blobs (fimc_is_lib/rta.bin) clobber
+# x18, requiring CONFIG_SHADOW_CALL_STACK=n in wisdom_defconfig. SM-P205 ships
+# at API level 28 (PRODUCT_SHIPPING_API_LEVEL := 28), so disabling kernel VINTF
+# enforcement is compliant per build/make/core/product_config.mk while keeping
+# full HAL/SEPolicy/APEX checkvintf validation.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Keep the media frontends installed. Canvas handles screenshot editing while
 # FossifyGallery provides the gallery browser; Aperture is the camera frontend.
 PRODUCT_PACKAGES += \
     Aperture \
     Canvas \
-    FlipFlap \
-    FlipFlapOverlay \
     PhotoTable \
-    Profiles
+    Profiles \
+    WisdomRemovePackages
 
 # Restore the standard Android language set; this target does not inherit
 # full_base.mk because the product partition is small.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
-# Wisdom's initial DerpFest flavor is vanilla and does not use blur. These
+# Wisdom's initial DerpFest flavor is a trimmed vanilla tablet profile. These
 # selectors must be set before common_mini_tablet imports DerpFest config.
 WITH_GMS := false
 WITH_GMS_COMMS_SUITE := false
@@ -44,21 +48,34 @@ TARGET_SUPPORTS_BLUR := false
 TARGET_INCLUDE_ACCORD := false
 TARGET_INCLUDE_FOSSIFY_GALLERY := true
 TARGET_INCLUDE_CUSTOM_FONTS := false
+TARGET_INCLUDE_CUSTOM_OVERLAYS := false
 TARGET_FAKE_ENCRYPTION := false
-DERP_BOOTANIMATION := default
-DERP_BOOTANIMATION_DARK_DEFAULT := true
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_SUPPORTS_QUICK_TAP := false
+TARGET_EXCLUDE_BACKUPTOOL := true
+TARGET_INCLUDE_UPDATER := false
+TARGET_INCLUDE_QUICK_ACCESS_WALLET := false
+TARGET_INCLUDE_ACCESSCARD := false
+TARGET_INCLUDE_ANGLE := false
+TARGET_INCLUDE_AXTHEMESTORE := false
+TARGET_INCLUDE_BATTERY_STATS_VIEWER := false
+TARGET_INCLUDE_DERPWALLS := false
+TARGET_INCLUDE_GAMESPACE := false
+TARGET_INCLUDE_LMOFREEFORM := false
+TARGET_INCLUDE_LMO_SYSTEMUI_CLOCK := false
+TARGET_INCLUDE_MINIATURE := false
+TARGET_INCLUDE_OMNISTYLE := false
+TARGET_INCLUDE_PROSPECT := false
+TARGET_INCLUDE_DERPFEST_CLOCKS := false
+DERP_BOOTANIMATION := none
 
-# Linux 4.4 on Exynos 7904 does not support userfaultfd(2) / MREMAP_DONTUNMAP.
-# Disable UFFD GC so dexpreopt compiles OAT artifacts with Concurrent Copying (CC)
-# read barriers matching the runtime kernel capability.
-PRODUCT_ENABLE_UFFD_GC := false
+# Linux 5.10 on Exynos 7904 enables CONFIG_USERFAULTFD=y (with UFFD_USER_MODE_ONLY)
+# and native MREMAP_DONTUNMAP / mmap trylock. Explicitly enable ART Concurrent
+# Mark-Compact (UFFD) GC so dexpreopt compiles OAT artifacts with -Xgc:CMC.
+PRODUCT_ENABLE_UFFD_GC := true
 
 ## Inherit DerpFest's common mini-tablet base without the full optional app suite.
 $(call inherit-product, vendor/lineage/config/common_mini_tablet.mk)
-
-# DerpFest's common product adds Updater unconditionally. This unofficial
-# wisdom build has no OTA update service, so keep the client out of the image.
-PRODUCT_PACKAGES := $(filter-out Updater,$(PRODUCT_PACKAGES))
 
 # Keep Settings search available while staying on the mini package set.
 PRODUCT_PACKAGES += \

@@ -1,6 +1,6 @@
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# Set the camera default before importing the platform and vendor products.
+# Enable Exynos7885 fimc-is2 camera HAL/service for 5.10 bring-up.
 TARGET_ENABLE_CAMERA_BRINGUP ?= true
 
 LINEAGE_SKIP_CUSTOM_LOCALES := true
@@ -54,6 +54,10 @@ PRODUCT_PACKAGES := $(filter-out \
     camera.device@3.4-impl \
     camera.device@3.5-impl, \
     $(PRODUCT_PACKAGES))
+
+ifneq ($(TARGET_ENABLE_CAMERA_BRINGUP),true)
+PRODUCT_PACKAGES += z-wisdom-camera-disabled.rc
+endif
 
 # Bootable bring-up: use the generated Samsung radio HIDL interface libraries
 # that Lineage-side RIL helpers link against, and avoid installing proprietary

@@ -24,10 +24,10 @@
     <string name="config_screenshotEditor" translatable="false">org.lineageos.canvas/org.lineageos.canvas.MainActivity</string>
 
     <!-- Doze: does this device support STATE_DOZE?  -->
-    <bool name="doze_display_state_supported">true</bool>
+    <bool name="doze_display_state_supported">false</bool>
 
     <!-- Doze: does this device support STATE_DOZE_SUSPEND?  -->
-    <bool name="doze_suspend_display_state_supported">true</bool>
+    <bool name="doze_suspend_display_state_supported">false</bool>
 
     <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
      vibrator is capable of subtle vibrations -->
@@ -37,4 +37,10 @@
          low-tick haptics feel like an unintended vibration. Keep global haptics enabled, but
          disable this slider-only texture feedback. -->
     <bool name="config_enableBrightnessSliderHaptics">false</bool>
+
+    <!-- Exynos 7904's Mali-G71 MP2 cannot sustain 60 FPS with the Compose SceneContainer
+         shade and blur effects; use the classic View-based shade and opaque power menu. -->
+    <bool name="config_enableSceneContainer">false</bool>
+    <bool name="config_includeQSAndShadeScenes">false</bool>
+    <bool name="config_translucentStandalonePowerMenu">false</bool>
 </resources>

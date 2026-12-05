@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SceneContainer is disabled on wisdom, so hide the Dual Shade toggle in Settings. -->
+    <bool name="config_useDualShadeSetting">false</bool>
+</resources>

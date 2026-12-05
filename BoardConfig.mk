@@ -6,7 +6,7 @@
 
 DEVICE_PATH := device/samsung/wisdom
 
-# Match the camera package selection in device.mk for rescue builds.
+# Enable Exynos7885 fimc-is2 camera HAL/provider for 5.10 bring-up.
 TARGET_ENABLE_CAMERA_BRINGUP ?= true
 
 TARGET_OTA_ASSERT_DEVICE := p205,wisdom,wisdomx

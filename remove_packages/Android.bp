@@ -1,0 +1,17 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_prebuilt_binary {
+    name: "WisdomRemovePackages",
+    product_specific: true,
+    check_elf_files: false,
+    overrides: [
+        "DeviceAsWebcam",
+    ],
+    strip: {
+        none: true,
+    },
+    srcs: ["WisdomRemovePackages"],
+}

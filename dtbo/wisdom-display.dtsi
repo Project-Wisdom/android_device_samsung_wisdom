@@ -86,12 +86,13 @@
 };
 
 &sysmmu_dpu {
+	status = "okay";
 	compatible = "samsung,exynos7885-sysmmu";
 	interrupt-parent = <&gic>;
 	interrupts = <0 128 4>, <0 127 4>;
 	power-domains = <&pd_dispaud>;
-	/* 5.10 reads the stock display bus window from the SYSMMU itself. */
-	dma-window = <0x10000000 0xefff0000>;
+	/* High handover window; keep < 0xe0000000 free for DMA-API IOVAs. */
+	dma-window = <0xe0000000 0x1fff0000>;
 };
 
 &idma_g0 {

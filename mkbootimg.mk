@@ -19,14 +19,19 @@ WISDOM_DTBO_CPUFREQ := $(DEVICE_PATH)/dtbo/wisdom-cpufreq.dtsi
 WISDOM_DTBO_POWER := $(DEVICE_PATH)/dtbo/wisdom-power.dtsi
 WISDOM_DTBO_SDCARD := $(DEVICE_PATH)/dtbo/wisdom-sdcard.dtsi
 WISDOM_DTBO_MODEM := $(DEVICE_PATH)/dtbo/wisdom-modem.dtsi
+WISDOM_DTBO_AUDIO := $(DEVICE_PATH)/dtbo/wisdom-audio.dtsi
+WISDOM_DTBO_SENSORS := $(DEVICE_PATH)/dtbo/wisdom-sensors.dtsi
+WISDOM_DTBO_GNSS := $(DEVICE_PATH)/dtbo/wisdom-gnss.dtsi
+WISDOM_DTBO_CAMERA := $(DEVICE_PATH)/dtbo/wisdom-camera.dtsi
+WISDOM_DTBO_MOTOR := $(DEVICE_PATH)/dtbo/wisdom-motor.dtsi
 WISDOM_DTBO_DTC := $(TOP)/prebuilts/kernel-build-tools/linux-x86/bin/dtc
 WISDOM_MKDTIMG := $(TOP)/prebuilts/kernel-build-tools/linux-x86/bin/mkdtimg
 
-$(WISDOM_RECOVERY_DTBO_PAYLOAD): $(WISDOM_RECOVERY_DTBO_SRC) $(WISDOM_DTBO_COMMON) $(WISDOM_DTBO_DISPLAY) $(WISDOM_DTBO_THERMAL) $(WISDOM_DTBO_CPUFREQ) $(WISDOM_DTBO_DTC)
+$(WISDOM_RECOVERY_DTBO_PAYLOAD): $(WISDOM_RECOVERY_DTBO_SRC) $(WISDOM_DTBO_COMMON) $(WISDOM_DTBO_DISPLAY) $(WISDOM_DTBO_INPUT) $(WISDOM_DTBO_THERMAL) $(WISDOM_DTBO_CPUFREQ) $(WISDOM_DTBO_DTC)
 	@mkdir -p $(dir $@)
 	$(hide) $(WISDOM_DTBO_DTC) -@ -Wno-chosen_node_is_root -I dts -O dtb -o $@ $<
 
-$(WISDOM_NORMAL_DTBO_PAYLOAD): $(WISDOM_NORMAL_DTBO_SRC) $(WISDOM_DTBO_COMMON) $(WISDOM_DTBO_DISPLAY) $(WISDOM_DTBO_INPUT) $(WISDOM_DTBO_THERMAL) $(WISDOM_DTBO_CPUFREQ) $(WISDOM_DTBO_POWER) $(WISDOM_DTBO_SDCARD) $(WISDOM_DTBO_MODEM) $(WISDOM_DTBO_DTC)
+$(WISDOM_NORMAL_DTBO_PAYLOAD): $(WISDOM_NORMAL_DTBO_SRC) $(WISDOM_DTBO_COMMON) $(WISDOM_DTBO_DISPLAY) $(WISDOM_DTBO_INPUT) $(WISDOM_DTBO_THERMAL) $(WISDOM_DTBO_CPUFREQ) $(WISDOM_DTBO_POWER) $(WISDOM_DTBO_SDCARD) $(WISDOM_DTBO_MODEM) $(WISDOM_DTBO_AUDIO) $(WISDOM_DTBO_SENSORS) $(WISDOM_DTBO_GNSS) $(WISDOM_DTBO_CAMERA) $(WISDOM_DTBO_MOTOR) $(WISDOM_DTBO_DTC)
 	@mkdir -p $(dir $@)
 	$(hide) $(WISDOM_DTBO_DTC) -@ -Wno-chosen_node_is_root -I dts -O dtb -o $@ $<
 
@@ -38,6 +43,17 @@ $(WISDOM_RECOVERY_DTBO_IMAGE) $(WISDOM_NORMAL_DTBO_IMAGE):
 
 .PHONY: wisdom-normal-dtbo
 wisdom-normal-dtbo: $(WISDOM_NORMAL_DTBO_IMAGE)
+
+WISDOM_DTB_OBJ := $(PRODUCT_OUT)/obj/KERNEL_OBJ/arch/arm64/boot/dts/exynos/exynos7904-wisdom.dtb
+WISDOM_DTB_IMAGE := $(PRODUCT_OUT)/dt.img
+
+$(WISDOM_DTB_IMAGE): $(INSTALLED_KERNEL_TARGET) $(WISDOM_MKDTIMG)
+	$(hide) test -f $(WISDOM_DTB_OBJ) || { echo "Missing $(WISDOM_DTB_OBJ)"; exit 1; }
+	$(hide) $(WISDOM_MKDTIMG) create $@ --page_size=2048 --id=0 --rev=0 --custom0=0 --custom1=255 --custom2=0 --custom3=0 $(WISDOM_DTB_OBJ)
+	@echo "Made Wisdom DTB image: $@"
+
+.PHONY: wisdom-dtimage
+wisdom-dtimage: $(WISDOM_DTB_IMAGE)
 
 ifeq ($(strip $(BOARD_KERNEL_SEPARATED_DT)),true)
 ifneq ($(strip $(BOARD_KERNEL_PREBUILT_DT)),true)

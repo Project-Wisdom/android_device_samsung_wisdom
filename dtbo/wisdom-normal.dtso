@@ -11,6 +11,81 @@
 /include/ "wisdom-power.dtsi"
 /include/ "wisdom-sdcard.dtsi"
 /include/ "wisdom-modem.dtsi"
+/include/ "wisdom-audio.dtsi"
+/include/ "wisdom-sensors.dtsi"
+/include/ "wisdom-gnss.dtsi"
+/include/ "wisdom-camera.dtsi"
+/include/ "wisdom-motor.dtsi"
+
+&{/framebuffer@ec000000} {
+	status = "disabled";
+};
+
+&dsim_0 { status = "okay"; };
+&decon_f { status = "okay"; };
+&idma_g0 { status = "okay"; };
+&idma_g1 { status = "okay"; };
+&idma_gf { status = "okay"; };
+&idma_vg0 { status = "okay"; };
+
+&pd_g3d {
+	status = "okay";
+};
+
+&clock_g3d {
+	clocks = <&clock 0x01>, <&clock 0x15f>;
+	clock-names = "osc", "switch";
+	status = "okay";
+};
+
+&mali {
+	compatible = "samsung,exynos7904-mali", "arm,mali";
+	vdd-supply = <&b5_reg>;
+	clocks = <&clock_g3d 0x140>, <&clock_g3d 0x155>, <&clock_g3d 0x156>,
+		 <&clock_g3d 0x157>, <&clock 0x01>, <&clock_g3d 0x159>,
+		 <&clock_g3d 0x15e>, <&clock_g3d 0x15a>, <&clock_g3d 0x15b>,
+		 <&clock_g3d 0x15c>, <&clock_g3d 0x15d>;
+	clock-names = "g3d", "pll", "busd", "switch", "osc", "cmu",
+		      "sysreg", "lhm-sfr", "lhm-p", "lhs-d", "lhs-sfr";
+	g3d_cmu_cal_id = <0x0b040004>;
+	g3d_genpd_name = "pd-g3d";
+	governor = "interactive";
+	gpu_sustainable_info = <0 0 0 0 0>;
+	gpu_pmqos_cpu_cluster_num = <2>;
+	gpu_pmu_status_reg_offset = <0x40A4>;
+	gpu_pmu_status_local_pwr_mask = <0xF>;
+	gpu_min_clock = <343000>;
+	gpu_dvfs_start_clock = <343000>;
+	gpu_dvfs_bl_config_clock = <343000>;
+	gpu_default_voltage = <800000>;
+	gpu_cold_minimum_vol = <0>;
+	gpu_voltage_offset_margin = <37500>;
+	gpu_tmu_control = <1>;
+	gpu_power_coeff = <625>;
+	gpu_dvfs_time_interval = <5>;
+	gpu_default_wakeup_lock = <1>;
+	gpu_dynamic_abb = <0>;
+	gpu_early_clk_gating = <0>;
+	gpu_dvs = <0>;
+	gpu_inter_frame_pm = <0>;
+	gpu_perf_gathering = <0>;
+	gpu_runtime_pm_delay_time = <50>;
+	gpu_dvfs_polling_time = <30>;
+	gpu_pmqos_int_disable = <0>;
+	gpu_pmqos_mif_max_clock = <1794000>;
+	gpu_pmqos_mif_max_clock_base = <545000>;
+	gpu_cl_dvfs_start_base = <343000>;
+	gpu_debug_level = <3>;
+	gpu_trace_level = <8>;
+	gpu_mo_min_clock = <676000>;
+	gpu_boost_gpu_min_lock = <0>;
+	gpu_boost_egl_min_lock = <1248000>;
+	gpu_bts_support = <0>;
+	gpu_asv_cali_lock_val = <0>;
+	gpu_set_pmu_duration_reg = <0>;
+	gpu_set_pmu_duration_val = <0>;
+	status = "okay";
+};
 
 &{/} {
 	usb_notifier {
@@ -21,6 +96,42 @@
 
 &usbdrd_dwc3 {
 	dr_mode = "otg";
-	/* The 5.10 Exynos glue supplies the MUIC/CCIC events through extcon. */
 	extcon = <&udc>;
+};
+
+&{/wifi@120c0000} {
+	samsung,syscon-phandle = <&pmu_system_controller>;
+	status = "okay";
+};
+
+&{/power-domain@11c84040} {
+	status = "okay";
+};
+
+&{/clock-controller@12cb0000} {
+	status = "okay";
+};
+
+&{/sysmmu@12c50000} {
+	status = "okay";
+};
+
+&{/jpeg@12c00000} {
+	status = "okay";
+};
+
+&{/fimg2d@12c20000} {
+	status = "okay";
+};
+
+&{/scaler@12c10000} {
+	status = "okay";
+};
+
+&{/mfc0@12c30000} {
+	status = "okay";
+};
+
+&{/bts@12460000} {
+	status = "okay";
 };

@@ -7,12 +7,9 @@
  * The 5.10 interrupt flags follow the SoC port.
  */
 &{/} {
-	#address-cells = <2>;
-	#size-cells = <1>;
-
 	mif_pdata@10000 {
 		/* modem main binary start offset */
-		reg = <0 0x10000 0x0>;
+		reg = <0 0x10000 0 0x0>;
 
 		compatible = "sec_modem,modem_pdata";
 		status = "okay";
@@ -386,7 +383,7 @@
 
 	mailbox@12080000 {
 		compatible = "samsung,exynos-shd-ipc-mailbox";
-		reg = <0 0x12080000 0x180>;
+		reg = <0 0x12080000 0 0x180>;
 		interrupt-parent = <&gic>;
 		interrupts = <0 55 4>;
 		mcu,name = "mcu_ipc_cp";
@@ -403,22 +400,7 @@
 	};
 };
 
-/* The generic S-Boot base reserves 136 MiB for CP. The Wisdom overlay
- * instead reserves 120 MiB and places its CP log immediately after it.
- */
-&reserved_memory {
-	#address-cells = <2>;
-	#size-cells = <1>;
-
-	modem_if {
-		reg = <0 0xf5400000 0x7800000>;
-	};
-
-	cp_ram_logging {
-		reg = <0 0xfcc00000 0x2000000>;
-	};
-};
-
+/* Wisdom's 120 MiB modem_if and 32 MiB cp-log regions are reserved in exynos7904-wisdom.dts. */
 &{/usim_det} {
 	status = "okay";
 	pinctrl-names = "default";

@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * SM-P205 (wisdom) DC vibrator motor wiring.
+ *
+ * Matches stock 4.4 exynos7904-wisdom_motor.dtsi. The sec_vib driver drives
+ * sec_vib,ldo_en with legacy raw active-high GPIO polarity (1=on, 0=off).
+ */
+
+&{/} {
+	sec_vib {
+		compatible = "sec_vib";
+		status = "okay";
+
+		sec_vib_pdata {
+			status = "okay";
+			sec_vib,max_timeout = <10000>;
+			sec_vib,ldo_type = <1>;
+			sec_vib,ldo_en = <&gpg1 2 1>;
+		};
+	};
+};

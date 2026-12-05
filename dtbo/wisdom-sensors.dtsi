@@ -1,0 +1,218 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * SM-P205 (wisdom) sensor & Hall IC overlay for Linux 5.10.
+ *
+ * Devices (matching stock 4.4 exynos7904-wisdom_common.dtsi):
+ *   - LIS2DS accelerometer (+ SMD/Tilt/Step) on hsi2c_9 (0x13990000, addr 0x1D)
+ *   - VEML3328 RGB light sensor on i2c-gpio (gpg1-4 SDA, gpg1-5 SCL, addr 0x10)
+ *   - SX9330 main SAR grip sensor on i2c_5 (0x13880000, addr 0x28)
+ *   - SX9330_WIFI SAR grip sensor on hsi2c_8 (0x13980000, addr 0x28)
+ *   - Flip cover Hall IC on gpa0-2
+ */
+
+&pinctrl_0 {
+	hall_irq: hall-irq {
+		samsung,pins = "gpa0-2";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+
+	acc_int: acc-int {
+		samsung,pins = "gpa0-3";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+
+	grip_wifi_int: grip-wifi-int {
+		samsung,pins = "gpa0-5";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+
+	grip_int: grip-int {
+		samsung,pins = "gpa0-6";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&pinctrl_3 {
+	hs_i2c8_bus: hs-i2c8-bus {
+		samsung,pins = "gpp7-1", "gpp7-0";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <1>;
+		samsung,pin-pud-pdn = <3>;
+	};
+
+	hs_i2c9_bus: hs-i2c9-bus {
+		samsung,pins = "gpp8-1", "gpp8-0";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <1>;
+		samsung,pin-pud-pdn = <3>;
+	};
+
+	/* i2c-gpio owns gpg1-4/gpg1-5: keep in GPIO function, not HW I2C mux */
+	veml_i2c_bus: veml-i2c-bus {
+		samsung,pins = "gpg1-5", "gpg1-4";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&i2c_5 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	samsung,i2c-sda-delay = <100>;
+	samsung,i2c-max-bus-freq = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c5_bus>;
+
+	sx9330-i2c@28 {
+		compatible = "sx9330";
+		reg = <0x28>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&grip_int>;
+		interrupt-parent = <&gpa0>;
+		interrupts = <6 0>;
+
+		sx9330,nirq-gpio = <&gpa0 6 0>;
+		sx9330,scanperiod_reg = <0x00000032>;
+		sx9330,gnrlctrl2_reg = <0x00FF0002>;
+		sx9330,afeparamsph0_reg = <0x0000021F>;
+		sx9330,afephph0_reg = <0x3FBB8548>;
+		sx9330,adcfiltph0_reg = <0x0510101D>;
+		sx9330,afeparamsph1_reg = <0x00001E2F>;
+		sx9330,adcfiltph1_reg = <0x00104015>;
+		sx9330,avgbfilt_reg = <0x60600C00>;
+		sx9330,avgafilt_reg = <0x00000000>;
+		sx9330,advdig3_reg = <0x00000000>;
+		sx9330,advdig4_reg = <0x00000000>;
+		sx9330,refcorra_reg = <0x00000000>;
+		sx9330,hallic_detect = <1>;
+	};
+};
+
+&{/} {
+	wisdom_sensor_supply: vdd-sensor-3p0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd_sensor_3p0";
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+		gpio = <&gpg3 1 0>;
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	hsi2c_8: hsi2c@13980000 {
+		compatible = "samsung,exynos7885-hsi2c", "samsung,exynos7-hsi2c";
+		samsung,check-transdone-int;
+		reg = <0x00 0x13980000 0x00 0x1000>;
+		interrupt-parent = <&gic>;
+		interrupts = <0x00 0x113 0x04>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hs_i2c8_bus>;
+		clocks = <&clock 0x40>;
+		clock-names = "hsi2c";
+		samsung,scl-clk-stretching;
+		samsung,usi-i-mode = <0x10032008>;
+		clock-frequency = <400000>;
+		status = "okay";
+
+		sx9330_wifi-i2c@28 {
+			compatible = "sx9330_wifi";
+			reg = <0x28>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&grip_wifi_int>;
+			interrupt-parent = <&gpa0>;
+			interrupts = <5 0>;
+
+			sx9330_wifi,nirq-gpio = <&gpa0 5 0>;
+			sx9330,scanperiod_reg = <0x00000032>;
+			sx9330,gnrlctrl2_reg = <0x00FF0002>;
+			sx9330,afeparamsph0_reg = <0x0000021F>;
+			sx9330,afephph0_reg = <0x3FBB8548>;
+			sx9330,adcfiltph0_reg = <0x0510101D>;
+			sx9330,afeparamsph1_reg = <0x00001E2F>;
+			sx9330,adcfiltph1_reg = <0x00102B15>;
+			sx9330,avgbfilt_reg = <0x60600C00>;
+			sx9330,avgafilt_reg = <0x00000000>;
+			sx9330,advdig3_reg = <0x00000000>;
+			sx9330,advdig4_reg = <0x00000000>;
+			sx9330,refcorra_reg = <0x00000000>;
+			sx9330_wifi,hallic_detect = <1>;
+		};
+	};
+
+	hsi2c_9: hsi2c@13990000 {
+		compatible = "samsung,exynos7885-hsi2c", "samsung,exynos7-hsi2c";
+		samsung,check-transdone-int;
+		reg = <0x00 0x13990000 0x00 0x1000>;
+		interrupt-parent = <&gic>;
+		interrupts = <0x00 0x114 0x04>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hs_i2c9_bus>;
+		clocks = <&clock 0x40>;
+		clock-names = "hsi2c";
+		samsung,scl-clk-stretching;
+		samsung,usi-i-mode = <0x10032008>;
+		clock-frequency = <400000>;
+		status = "okay";
+
+		lis2ds@1D {
+			compatible = "st,lis2ds";
+			reg = <0x1D>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&acc_int>;
+			interrupt-parent = <&gpa0>;
+			interrupts = <3 0>;
+			st,orientation = <0 1 1 1 2 1 1 1 2>;
+			st,irq_gpio = <&gpa0 3 0>;
+		};
+	};
+
+	i2c_veml: i2c-veml {
+		compatible = "i2c-gpio";
+		sda-gpios = <&gpg1 4 0>;
+		scl-gpios = <&gpg1 5 0>;
+		i2c-gpio,delay-us = <5>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&veml_i2c_bus>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "okay";
+
+		veml3328@10 {
+			compatible = "capella,veml3328";
+			reg = <0x10>;
+		};
+	};
+
+	flip_cover {
+		status = "okay";
+		compatible = "flip_cover";
+		pinctrl-names = "default";
+		pinctrl-0 = <&hall_irq>;
+
+		hall {
+			name = "hall";
+			event = <0x00>;
+			gpios = <&gpa0 2 0>;
+		};
+	};
+};

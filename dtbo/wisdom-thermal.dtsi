@@ -1,37 +1,63 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+/* Wisdom ECT-backed CPU/G3D thermal bank sensor defined in exynos7904-wisdom.dts. */
+&wisdom_tmu {
+	status = "okay";
+};
+
+/*
+ * Stock SM-P205 board ADC thermistors (4.4 exynos7904-wisdom_common.dtsi).
+ * Exposed as Linux thermal zones by sec_adc_thermistor on 5.10.
+ */
 &{/} {
-	#address-cells = <2>;
-	#size-cells = <1>;
+	sec_ap_thermistor {
+		compatible = "samsung,sec-ap-thermistor";
+		status = "okay";
 
-	/* BIG and LITTLE share one physical TMU. G3D has its own. */
-	wisdom_tmu: thermal-sensor@10070000 {
-		compatible = "samsung,exynos7885-tmu-bank";
-		reg = <0 0x10070000 0x400>, <0 0x10074000 0x400>;
+		adc_array = <225 273 323 415 451 546 641 762 905 1136
+			1325 1516 1735 1954 2174 2394 2589 2763 2992 3155
+			3296 3422 3495>;
+
+		temp_array = <900 850 800 750 700 650 600 550 500 450
+			400 350 300 250 200 150 100 50 0 (-50)
+			(-100) (-150) (-200)>;
+
+		io-channels = <&exynos_adc 0>;
+		io-channel-names = "adc-ap-temp";
+		io-channel-ranges;
 	};
-};
 
-/* The 5.10 bank driver owns the sensors and registers the ECT-backed zones. */
-&tmuctrl_0 {
-	status = "disabled";
-};
+	sec_pa_thermistor {
+		compatible = "samsung,sec-pa-thermistor";
+		status = "okay";
 
-&tmuctrl_1 {
-	status = "disabled";
-};
+		adc_array = <478 563 686 833 992 1213 1421 1601 1826 2051
+			2283 2497 2701 2884 3083 3227 3354 3463 3559 3624
+			3695 3755 3882>;
 
-&tmuctrl_2 {
-	status = "disabled";
-};
+		temp_array = <(-200) (-150) (-100) (-50) 0 50 100 150 200 250
+			300 350 400 450 500 550 600 650 700 750
+			800 850 900>;
 
-&big_thermal {
-	status = "disabled";
-};
+		io-channels = <&exynos_adc 4>;
+		io-channel-names = "adc-pa-temp";
+		io-channel-ranges;
+	};
 
-&little_thermal {
-	status = "disabled";
-};
+	sec_bk_thermistor {
+		compatible = "samsung,sec-bk-thermistor";
+		status = "okay";
 
-&g3d_thermal {
-	status = "disabled";
+		adc_array = <246 301 351 409 459 594 697 823 961 1168
+			1357 1551 1767 1991 2213 2439 2646 2859 3054 3213
+			3364 3489 3672>;
+
+		temp_array = <900 850 800 750 700 650 600 550 500 450
+			400 350 300 250 200 150 100 50 0 (-50)
+			(-100) (-150) (-200)>;
+
+		io-channels = <&exynos_adc 6>;
+		io-channel-names = "adc-bk-temp";
+		io-channel-ranges;
+	};
 };

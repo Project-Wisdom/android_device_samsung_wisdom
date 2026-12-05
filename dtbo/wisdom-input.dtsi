@@ -5,31 +5,6 @@
  */
 
 &{/} {
-	gpio_keys {
-		compatible = "gpio-keys";
-		pinctrl-names = "default";
-		pinctrl-0 = <&wisdom_key_voldown &wisdom_key_volup &wisdom_key_power>;
-
-		key-volumedown {
-			label = "gpio-keys: KEY_VOLUMEDOWN";
-			linux,code = <114>;
-			gpios = <&gpa1 6 1>;
-		};
-
-		key-volumeup {
-			label = "gpio-keys: KEY_VOLUMEUP";
-			linux,code = <115>;
-			gpios = <&gpa1 5 1>;
-		};
-
-		key-power {
-			label = "gpio-keys: KEY_POWER";
-			linux,code = <116>;
-			gpios = <&gpa1 7 1>;
-			wakeup-source;
-		};
-	};
-
 	wisdom_touch_supply: tsp-ldo-en {
 		compatible = "regulator-fixed";
 		regulator-name = "tsp_ldo_en";
@@ -51,27 +26,6 @@
 };
 
 &pinctrl_0 {
-	wisdom_key_voldown: key-voldown {
-		samsung,pins = "gpa1-6";
-		samsung,pin-function = <0xf>;
-		samsung,pin-pud = <0>;
-		samsung,pin-drv = <0>;
-	};
-
-	wisdom_key_volup: key-volup {
-		samsung,pins = "gpa1-5";
-		samsung,pin-function = <0xf>;
-		samsung,pin-pud = <0>;
-		samsung,pin-drv = <0>;
-	};
-
-	wisdom_key_power: key-power {
-		samsung,pins = "gpa1-7";
-		samsung,pin-function = <0xf>;
-		samsung,pin-pud = <0>;
-		samsung,pin-drv = <0>;
-	};
-
 	wisdom_touch_irq: attn-irq {
 		samsung,pins = "gpa0-0";
 		samsung,pin-function = <0xf>;

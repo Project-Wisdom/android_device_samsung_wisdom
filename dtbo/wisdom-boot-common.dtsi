@@ -1,54 +1,14 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 
-/* Board selection and the storage/USB PHY settings shared by both modes. */
+/* Board selection and mode-shared tweaks applied onto exynos7904-wisdom.dtb. */
 / {
 	compatible = "samsung,WISDOM SEA OPEN 01", "samsung,EXYNOS7904";
 	dtbo-hw_rev = <3>;
 	dtbo-hw_rev_end = <255>;
 };
 
-&{/} {
-	model = "Samsung WISDOM SEA OPEN 00 board based on EXYNOS7904";
-
-	wisdom_usb_hs_tune: wisdom-usb-hs-tune {
-		hs_tune_cnt = <12>;
-
-		/* Values follow the existing SM-P205 USB PHY tuning. */
-		hs_tune1 { tune_name = "tx_vref"; tune_value = <0xf 0xa>; };
-		hs_tune2 { tune_name = "tx_pre_emp"; tune_value = <0x3 0x3>; };
-		hs_tune3 { tune_name = "tx_pre_emp_plus"; tune_value = <0x0 0x0>; };
-		hs_tune4 { tune_name = "tx_res"; tune_value = <0x3 0x3>; };
-		hs_tune5 { tune_name = "tx_rise"; tune_value = <0x3 0x3>; };
-		hs_tune6 { tune_name = "tx_hsxv"; tune_value = <0x3 0x3>; };
-		hs_tune7 { tune_name = "tx_fsls"; tune_value = <0x3 0x3>; };
-		hs_tune8 { tune_name = "rx_sqrx"; tune_value = <0x7 0x7>; };
-		hs_tune9 { tune_name = "compdis"; tune_value = <0x7 0x7>; };
-		hs_tune10 { tune_name = "otg"; tune_value = <0x2 0x2>; };
-		hs_tune11 { tune_name = "enable_user_imp"; tune_value = <0x0 0x0>; };
-		hs_tune12 { tune_name = "is_phyclock"; tune_value = <0x1 0x1>; };
-	};
-};
-
-&{/aliases} {
-	/* 5.10 MMC core uses mmcN aliases. Keep the stock mshc0 alias too. */
-	mmc0 = "/dwmmc0@13500000";
-};
-
 &dwmmc_0 {
 	status = "okay";
-	interrupt-parent = <&gic>;
-	interrupts = <0 146 4>;
-	/* Exynos7885 GATE_MMC_EMBD and the 5.10 MMC_CIU_EMBD clock. */
-	clocks = <&clock 0xfb>, <&clock 0x108>;
-	clock-names = "biu", "ciu";
-	bus-width = <8>;
-	non-removable;
-	max-frequency = <52000000>;
-	samsung,dw-mshc-ciu-div = <3>;
-	samsung,dw-mshc-sdr-timing = <3 0 4 0>;
-	samsung,dw-mshc-ddr-timing = <3 0 4 2>;
-	pinctrl-names = "default";
-	pinctrl-0 = <&sd0_clk &sd0_cmd &sd0_bus1 &sd0_bus4 &sd0_bus8>;
 };
 
 &udc {
@@ -62,25 +22,9 @@
 
 &usbdrd_phy {
 	status = "okay";
-	hs_tune_param = <&wisdom_usb_hs_tune>;
 };
 
 /* Preserve the captured SM-P205 stock ceiling if ECT/ASV lookup falls back. */
 &{/mali@11500000} {
 	gpu_max_clock_limit = <845000>;
-};
-
-&reserved_memory {
-	#address-cells = <2>;
-	#size-cells = <1>;
-
-	/* S-Boot supplies this table before entering the kernel. */
-	wisdom_ect: ect@90000000 {
-		reg = <0 0x90000000 0x19000>;
-		no-map;
-	};
-};
-
-&{/ect} {
-	memory-region = <&wisdom_ect>;
 };

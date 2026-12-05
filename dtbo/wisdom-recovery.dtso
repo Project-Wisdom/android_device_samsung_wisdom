@@ -3,12 +3,10 @@
 /dts-v1/;
 /plugin/;
 
-/* Recovery-only table for hardware revisions 3-255. */
-/* The SM-P205 UART1 compatible and clock mapping do not match the pinned
- * 5.10 serial/clock drivers. Leave UART1 unchanged until its clock path is
- * ported and verified. */
+/* Recovery-only overlay on top of clean 5.10 exynos7904-wisdom.dtb (hw_rev 3-255). */
 /include/ "wisdom-boot-common.dtsi"
 /include/ "wisdom-display.dtsi"
+/include/ "wisdom-input.dtsi"
 /include/ "wisdom-thermal.dtsi"
 /include/ "wisdom-cpufreq.dtsi"
 
@@ -17,31 +15,22 @@
 	dr_mode = "peripheral";
 };
 
-/* The first Recovery hardware test needs a visible HX8279D handoff. */
-&dsim_0 {
-	status = "okay";
+/* Recovery uses HX8279D DPU handoff rather than simple-framebuffer. */
+&{/framebuffer@ec000000} {
+	status = "disabled";
 };
 
-&decon_f {
-	status = "okay";
-};
-
-&idma_g0 {
-	status = "okay";
-};
-
-&idma_g1 {
-	status = "okay";
-};
-
-&idma_gf {
-	status = "okay";
-};
-
-&idma_vg0 {
-	status = "okay";
-};
+&dsim_0 { status = "okay"; };
+&decon_f { status = "okay"; };
+&idma_g0 { status = "okay"; };
+&idma_g1 { status = "okay"; };
+&idma_gf { status = "okay"; };
+&idma_vg0 { status = "okay"; };
 
 &{/usim_det} {
+	status = "disabled";
+};
+
+&{/mali@11500000} {
 	status = "disabled";
 };

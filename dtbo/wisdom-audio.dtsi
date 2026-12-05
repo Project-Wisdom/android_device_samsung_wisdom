@@ -1,0 +1,348 @@
+/*
+ * SM-P205 (wisdom) audio overlay for Linux 5.10:
+ * ABOX DSP + COD3035X codec (speedy@3) + TFA9872 smart amp (i2c_3@34)
+ * with ABOX synchronized IPC for host SoftDSP (tfadsp.bin).
+ */
+
+&sysmmu_abox {
+	status = "okay";
+};
+
+&abox_gic {
+	status = "okay";
+};
+
+&audio_codec_cod3035x {
+	vdd_ldo36-supply = <&l36_reg>;
+	vdd_ldo37-supply = <&l37_reg>;
+	interrupts-extended = <&gpa2 0 8>;
+};
+
+&pinctrl_1 {
+	aud_codec_mclk: aud-codec-mclk {
+	};
+
+	aud_codec_mclk_idle: aud-codec-mclk-idle {
+	};
+
+	aud_codec_bus: aud-codec-bus {
+	};
+
+	aud_codec_bus_idle: aud-codec-bus-idle {
+	};
+
+	aud_spk_bus: aud-spk-bus {
+	};
+
+	aud_spk_bus_idle: aud-spk-bus-idle {
+	};
+
+	aud_loopback_bus: aud-loopback-bus {
+	};
+
+	aud_loopback_bus_idle: aud-loopback-bus-idle {
+	};
+};
+
+&i2c_3 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	samsung,i2c-max-bus-freq = <400000>;
+
+	tfa98xx: tfa98xx@34 {
+		compatible = "nxp,tfa98xx";
+		reg = <0x34>;
+		#sound-dai-cells = <1>;
+	};
+};
+
+&{/} {
+	abox: abox@14a50000 {
+		compatible = "samsung,abox";
+		status = "okay";
+		reg = <0x0 0x14a50000 0x0 0x10000>,
+		      <0x0 0x14820000 0x0 0x10000>,
+		      <0x0 0x14b00000 0x0 0x28000>;
+		reg-names = "sfr", "sysreg", "sram";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		#sound-dai-cells = <1>;
+		ranges;
+		pinctrl-names = "default", "idle";
+		pinctrl-0 = <&aud_codec_mclk &aud_codec_bus &aud_spk_bus &aud_loopback_bus>;
+		pinctrl-1 = <&aud_codec_mclk_idle &aud_codec_bus_idle &aud_spk_bus_idle &aud_loopback_bus_idle>;
+		power-domains = <&pd_dispaud>;
+		ipc_tx_offset = <0x22000>;
+		ipc_rx_offset = <0x22300>;
+		ipc_tx_ack_offset = <0x222fc>;
+		ipc_rx_ack_offset = <0x225fc>;
+		mailbox_offset = <0x22600>;
+		abox_gic = <&abox_gic>;
+		clocks = <&clock 0xd9>, <&clock 0xc8>, <&clock 0xd5>,
+			 <&clock 0xd6>, <&clock 0xd7>, <&clock 0xd8>,
+			 <&clock 0xcb>, <&clock 0xcc>, <&clock 0xcd>;
+		clock-names = "pll", "ca7", "audif",
+			      "bclk0", "bclk2", "bclk3",
+			      "bclk0_gate", "bclk2_gate", "bclk3_gate";
+		iommus = <&sysmmu_abox>;
+		pm_qos_int = <0x82208 0x514c8 0x0 0x0 0x0>;
+		pm_qos_aud = <0x120160 0xc3500 0x900b0 0x60310 0x0>;
+		samsung,abox-bootargs = "init=ab0x vss=1";
+		samsung,abox-bootargs-offset = <0x22e00>;
+
+		abox_rdma@14a51000 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51000 0x0 0x100>;
+			abox = <&abox>;
+			id = <0>;
+			type = "normal";
+		};
+
+		abox_rdma@14a51100 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51100 0x0 0x100>;
+			abox = <&abox>;
+			id = <1>;
+			type = "normal";
+		};
+
+		abox_rdma@14a51200 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51200 0x0 0x100>;
+			abox = <&abox>;
+			id = <2>;
+			type = "normal";
+		};
+
+		abox_rdma@14a51300 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51300 0x0 0x100>;
+			abox = <&abox>;
+			id = <3>;
+			type = "normal";
+		};
+
+		abox_rdma@14a51400 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51400 0x0 0x100>;
+			abox = <&abox>;
+			id = <4>;
+			type = "call";
+		};
+
+		abox_rdma@14a51500 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51500 0x0 0x100>;
+			abox = <&abox>;
+			id = <5>;
+			type = "normal";
+		};
+
+		abox_rdma@14a51600 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51600 0x0 0x100>;
+			abox = <&abox>;
+			id = <6>;
+			type = "normal";
+		};
+
+		abox_rdma@14a51700 {
+			compatible = "samsung,abox-rdma";
+			reg = <0x0 0x14a51700 0x0 0x100>;
+			abox = <&abox>;
+			id = <7>;
+			type = "realtime";
+		};
+
+		abox_wdma@14a52000 {
+			compatible = "samsung,abox-wdma";
+			reg = <0x0 0x14a52000 0x0 0x100>;
+			abox = <&abox>;
+			id = <0>;
+			type = "normal";
+		};
+
+		abox_wdma@14a52100 {
+			compatible = "samsung,abox-wdma";
+			reg = <0x0 0x14a52100 0x0 0x100>;
+			abox = <&abox>;
+			id = <1>;
+			type = "normal";
+		};
+
+		abox_wdma@14a52200 {
+			compatible = "samsung,abox-wdma";
+			reg = <0x0 0x14a52200 0x0 0x100>;
+			abox = <&abox>;
+			id = <2>;
+			type = "call";
+		};
+
+		abox_wdma@14a52300 {
+			compatible = "samsung,abox-wdma";
+			reg = <0x0 0x14a52300 0x0 0x100>;
+			abox = <&abox>;
+			id = <3>;
+			type = "realtime";
+		};
+
+		abox_wdma@14a52400 {
+			compatible = "samsung,abox-wdma";
+			reg = <0x0 0x14a52400 0x0 0x100>;
+			abox = <&abox>;
+			id = <4>;
+			type = "vi-sensing";
+		};
+
+		abox_debug {
+			compatible = "samsung,abox-debug";
+		};
+
+		abox_vss {
+			compatible = "samsung,abox-vss";
+		};
+
+		abox_synchronized_ipc: abox_synchronized_ipc {
+			compatible = "samsung,abox-synchronized-ipc";
+			#sound-dai-cells = <1>;
+			abox = <&abox>;
+		};
+
+		ext-bin-0 {
+			status = "okay";
+			samsung,name = "tfadsp.bin";
+			samsung,area = <1>;
+			samsung,offset = <0x502000>;
+		};
+
+		ext-bin-1 {
+			status = "okay";
+			samsung,name = "AP_AUDIO_SLSI.bin";
+			samsung,area = <1>;
+			samsung,offset = <0x7f0000>;
+		};
+
+		ext-bin-2 {
+			status = "okay";
+			samsung,name = "APBargeIn_AUDIO_SLSI.bin";
+			samsung,area = <1>;
+			samsung,offset = <0x7ec000>;
+		};
+	};
+
+	audio_codec_dummy: audio-codec-dummy {
+		compatible = "snd-soc-dummy";
+		#sound-dai-cells = <0>;
+	};
+
+	sound {
+		status = "okay";
+		compatible = "samsung,exynos7885-cod3035";
+		mic-bias-mode = <1 1 2 0>;
+		samsung,codec = <&abox>;
+		samsung,routing =
+			"VOUTPUT", "ABOX UAIF0 Playback",
+			"VOUTPUTCALL", "ABOX UAIF2 Playback",
+			"ABOX UAIF2 Capture", "VINPUTCALL",
+			"ABOX SPEEDY Capture", "VINPUTFM",
+			"SPK", "AIF Playback-3-34",
+			"AIF Playback-3-34", "ABOX UAIF3 Playback",
+			"ABOX UAIF3 Capture", "AIF Capture-3-34";
+
+		rdma-0 {
+			cpu { sound-dai = <&abox 0>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-1 {
+			cpu { sound-dai = <&abox 1>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-2 {
+			cpu { sound-dai = <&abox 2>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-3 {
+			cpu { sound-dai = <&abox 3>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-4 {
+			cpu { sound-dai = <&abox 4>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-5 {
+			cpu { sound-dai = <&abox 5>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-6 {
+			cpu { sound-dai = <&abox 6>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		rdma-7 {
+			cpu { sound-dai = <&abox 7>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		wdma-0 {
+			cpu { sound-dai = <&abox 8>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		wdma-1 {
+			cpu { sound-dai = <&abox 9>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		wdma-2 {
+			cpu { sound-dai = <&abox 10>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		wdma-3 {
+			cpu { sound-dai = <&abox 11>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		wdma-4 {
+			cpu { sound-dai = <&abox 12>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		uaif-0 {
+			cpu { sound-dai = <&abox 13>; };
+			codec { sound-dai = <&audio_codec_cod3035x 0>; };
+		};
+
+		uaif-1 {
+			cpu { sound-dai = <&abox 14>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		uaif-2 {
+			cpu { sound-dai = <&abox 15>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		uaif-3 {
+			cpu { sound-dai = <&abox 16>; };
+			codec { sound-dai = <&tfa98xx 0>; };
+		};
+
+		internal-0 {
+			cpu { sound-dai = <&abox 17>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+
+		speedy-0 {
+			cpu { sound-dai = <&abox 18>; };
+			codec { sound-dai = <&audio_codec_dummy>; };
+		};
+	};
+};

@@ -29,3 +29,12 @@ allow hal_power_default system_server:process setsched;
 allow hal_power_default proc_stat:file r_file_perms;
 allow hal_power_default proc_vendor_sched:dir r_dir_perms;
 allow hal_power_default proc_vendor_sched:file r_file_perms;
+
+# SPenSettings (system_app) sysfs access for S Pen wake, digitizer power, and TSP palm block
+# (kept in an existing vendor .te file per PERF-13 to avoid triggering a full Soong glob rebuild).
+allow system_app sysfs_spen:dir search;
+allow system_app sysfs_spen:lnk_file r_file_perms;
+allow system_app sysfs_spen:file rw_file_perms;
+allow system_app sysfs_sec_touchscreen:dir search;
+allow system_app sysfs_sec_touchscreen:lnk_file r_file_perms;
+allow system_app sysfs_touchscreen_writable:file rw_file_perms;

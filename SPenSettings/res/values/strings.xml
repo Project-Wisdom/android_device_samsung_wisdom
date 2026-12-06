@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="spen_settings_title">S Pen</string>
+    <string name="spen_settings_summary">Screen-off wake, palm rejection, and digitizer power</string>
+
+    <string name="spen_digitizer_enable_title">Enable S Pen digitizer</string>
+
+    <string name="spen_category_wake">Screen-off wake</string>
+    <string name="spen_aot_wake_title">S Pen screen-off wake</string>
+    <string name="spen_aot_wake_summary">Wake the screen when off by pressing the S Pen side button while hovering or double-tapping with the pen tip, independent of finger double-tap to wake</string>
+
+    <string name="spen_category_palm_rejection">Palm rejection</string>
+    <string name="spen_touch_block_enable_title">Block finger touch while writing</string>
+    <string name="spen_touch_block_enable_summary">Automatically ignore finger and palm touches while S Pen is hovering or writing</string>
+
+    <string name="spen_touch_block_ms_title">Lift-off touch block delay</string>
+    <string name="spen_touch_block_ms_summary">Keep finger touch ignored briefly after lifting S Pen to prevent accidental palm touches between strokes</string>
+    <string name="spen_touch_block_ms_summary_format">%1$s — Keep finger touch ignored briefly after lifting S Pen to prevent accidental palm touches between strokes</string>
+
+    <string name="spen_settings_footer">Turning off the S Pen digitizer powers down the Wacom EMR sensor to save battery when the stylus is not needed. All settings are automatically restored after reboot.</string>
+</resources>

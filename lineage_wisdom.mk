@@ -34,6 +34,7 @@ PRODUCT_PACKAGES += \
     Canvas \
     PhotoTable \
     Profiles \
+    SPenSettings \
     WisdomRemovePackages
 
 # Restore the standard Android language set; this target does not inherit

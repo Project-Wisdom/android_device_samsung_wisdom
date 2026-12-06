@@ -132,13 +132,19 @@ on post-fs-data
     chown system radio /sys/class/lcd/panel/lcd_type
     chown system system /sys/class/lcd/panel/lux
 
-# Permissions for touchscreen factory commands
+# Permissions for touchscreen factory commands and S Pen settings
     chown root system /sys/class/sec/tsp/cmd
     chmod 0220 /sys/class/sec/tsp/cmd
     chown root system /sys/class/sec/tsp/input/enabled
     chmod 0660 /sys/class/sec/tsp/input/enabled
-    chown root system /sys/class/sec/sec_epen/aot_enable
-    chmod 0220 /sys/class/sec/sec_epen/aot_enable
+    chown system system /sys/class/sec/tsp/pen_touch_block_enable
+    chmod 0664 /sys/class/sec/tsp/pen_touch_block_enable
+    chown system system /sys/class/sec/tsp/pen_touch_block_ms
+    chmod 0664 /sys/class/sec/tsp/pen_touch_block_ms
+    chown system system /sys/class/sec/sec_epen/aot_enable
+    chmod 0664 /sys/class/sec/sec_epen/aot_enable
+    chown system system /sys/class/sec/sec_epen/epen_disable_mode
+    chmod 0664 /sys/class/sec/sec_epen/epen_disable_mode
 
 # Permissions Camera
     mkdir /data/vendor/camera 0770 cameraserver system
@@ -349,6 +355,16 @@ on boot
     chmod 0660 /sys/class/sec/switch/uart_sel
     chown system system /sys/class/sec/switch/uart_sel
 
+# Permissions for S Pen settings and TSP palm rejection (before LOCKED_BOOT_COMPLETED)
+    chown system system /sys/class/sec/tsp/pen_touch_block_enable
+    chmod 0664 /sys/class/sec/tsp/pen_touch_block_enable
+    chown system system /sys/class/sec/tsp/pen_touch_block_ms
+    chmod 0664 /sys/class/sec/tsp/pen_touch_block_ms
+    chown system system /sys/class/sec/sec_epen/aot_enable
+    chmod 0664 /sys/class/sec/sec_epen/aot_enable
+    chown system system /sys/class/sec/sec_epen/epen_disable_mode
+    chmod 0664 /sys/class/sec/sec_epen/epen_disable_mode
+
 # Prevents permission denied error for telephony
     chmod 0644 /proc/cmdline
 
@@ -496,13 +512,20 @@ on property:sys.boot_completed=1
     setprop vendor.powerhal.init 1
 
     # The touchscreen factory node can appear after post-fs-data on SM-P205.
-    # Re-apply ownership before SamsungDoze replays DOUBLE_TAP_TO_WAKE.
+    # Re-apply ownership before SamsungDoze replays DOUBLE_TAP_TO_WAKE and
+    # SPenSettings restores S Pen preferences.
     chown root system /sys/class/sec/tsp/cmd
     chmod 0220 /sys/class/sec/tsp/cmd
     chown root system /sys/class/sec/tsp/input/enabled
     chmod 0660 /sys/class/sec/tsp/input/enabled
-    chown root system /sys/class/sec/sec_epen/aot_enable
-    chmod 0220 /sys/class/sec/sec_epen/aot_enable
+    chown system system /sys/class/sec/tsp/pen_touch_block_enable
+    chmod 0664 /sys/class/sec/tsp/pen_touch_block_enable
+    chown system system /sys/class/sec/tsp/pen_touch_block_ms
+    chmod 0664 /sys/class/sec/tsp/pen_touch_block_ms
+    chown system system /sys/class/sec/sec_epen/aot_enable
+    chmod 0664 /sys/class/sec/sec_epen/aot_enable
+    chown system system /sys/class/sec/sec_epen/epen_disable_mode
+    chmod 0664 /sys/class/sec/sec_epen/epen_disable_mode
 
 # Permission for flashlight control for HAL3.3
 # The Istor espresso board does not have the flash led h/w, So the below permission line are blocked.

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="spen_settings_screen"
+    android:title="@string/spen_settings_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:defaultValue="true"
+        android:key="spen_digitizer_enable"
+        android:title="@string/spen_digitizer_enable_title" />
+
+    <PreferenceCategory
+        android:key="spen_wake_category"
+        android:title="@string/spen_category_wake">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="spen_aot_wake"
+            android:summary="@string/spen_aot_wake_summary"
+            android:title="@string/spen_aot_wake_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="spen_palm_rejection_category"
+        android:title="@string/spen_category_palm_rejection">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="spen_touch_block_enable"
+            android:summary="@string/spen_touch_block_enable_summary"
+            android:title="@string/spen_touch_block_enable_title" />
+
+        <ListPreference
+            android:defaultValue="400"
+            android:dialogTitle="@string/spen_touch_block_ms_title"
+            android:entries="@array/spen_touch_block_ms_entries"
+            android:entryValues="@array/spen_touch_block_ms_values"
+            android:key="spen_touch_block_ms"
+            android:summary="@string/spen_touch_block_ms_summary"
+            android:title="@string/spen_touch_block_ms_title" />
+
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="spen_settings_footer"
+        android:selectable="false"
+        android:title="@string/spen_settings_footer" />
+
+</PreferenceScreen>

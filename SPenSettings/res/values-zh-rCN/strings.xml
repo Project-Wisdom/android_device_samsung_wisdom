@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="spen_settings_title">S Pen</string>
+    <string name="spen_settings_summary">息屏唤醒、书写防误触与电磁板开关</string>
+
+    <string name="spen_digitizer_enable_title">启用 S Pen 电磁板</string>
+
+    <string name="spen_category_wake">息屏唤醒</string>
+    <string name="spen_aot_wake_title">S Pen 息屏唤醒</string>
+    <string name="spen_aot_wake_summary">熄屏时悬停按压 S Pen 侧键或用笔尖双击屏幕唤醒，独立于手指双击亮屏</string>
+
+    <string name="spen_category_palm_rejection">书写防误触</string>
+    <string name="spen_touch_block_enable_title">书写时自动屏蔽触摸</string>
+    <string name="spen_touch_block_enable_summary">检测到 S Pen 悬停或书写时自动忽略手指和手掌触摸</string>
+
+    <string name="spen_touch_block_ms_title">抬笔防误触缓冲</string>
+    <string name="spen_touch_block_ms_summary">抬笔后短暂保持屏蔽手指触摸，防止换笔间隙手掌误触</string>
+    <string name="spen_touch_block_ms_summary_format">%1$s — 抬笔后短暂保持屏蔽手指触摸，防止换笔间隙手掌误触</string>
+
+    <string name="spen_settings_footer">关闭 S Pen 电磁板将断电停用 Wacom 电磁感应层以节省电量。所有设置将在重启后自动恢复。</string>
+</resources>

@@ -13,6 +13,7 @@
 /dev/mx_[0-9]+_r[0-9]+_gdb                                  u:object_r:vendor_wlbtd_device:s0
 /dev/mx_[0-9]+_mmap                                         u:object_r:vendor_wlbtd_device:s0
 /dev/mx_client_test_[0-9]+                                  u:object_r:vendor_wlbtd_device:s0
+/dev/s5n2560udi[0-9]+                                       u:object_r:vendor_wlbtd_device:s0
 /dev/usb_mtp_gadget                                         u:object_r:mtp_device:s0
 /dev/s5p-smem                                               u:object_r:drm_device:s0
 /dev/m2m1shot_scaler0                                       u:object_r:m2m1shot_device:s0

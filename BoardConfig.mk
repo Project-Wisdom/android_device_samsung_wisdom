@@ -172,7 +172,7 @@ BOARD_KERNEL_CMDLINE := androidboot.hardware=exynos7904 firmware_class.path=/ven
 WISDOM_NORMAL_DTBO_IMAGE := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-normal.dtbo.img
 BOARD_PREBUILT_DTBOIMAGE := $(WISDOM_NORMAL_DTBO_IMAGE)
 
-# This headless, peripheral-mode overlay is embedded in recovery only.
+# This peripheral-mode overlay enables display, touch, and S Pen in recovery only.
 WISDOM_RECOVERY_DTBO_IMAGE := $(PRODUCT_OUT)/obj/DTBO_OBJ/wisdom-recovery.dtbo.img
 BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(WISDOM_RECOVERY_DTBO_IMAGE)
 

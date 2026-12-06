@@ -17,8 +17,8 @@
 	status = "okay";
 	interrupt-parent = <&gic>;
 	interrupts = <0 147 4>;
-	/* Exynos7885 GATE_MMC_CARD and MMC_CARD. */
-	clocks = <&clock 0xfa>, <&clock 0x103>;
+	/* Exynos7885 GATE_MMC_CARD and UMUX_CLKCMU_FSYS_MMC_CARD. */
+	clocks = <&clock 0xfa>, <&clock 0x107>;
 	clock-names = "biu", "ciu";
 
 	bus-width = <4>;

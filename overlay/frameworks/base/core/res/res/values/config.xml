@@ -257,4 +257,8 @@
 
     <!-- Disable expanded volume/power surface blurs on Exynos 7904 Mali-G71 MP2. -->
     <bool name="config_enableBlurExpansion">false</bool>
+
+    <!-- SM-P205 has no hardware proximity sensor; disable PocketMode to avoid
+         light-sensor (< 3 lux) false-blocking DT2W/wakeup in dark rooms. -->
+    <bool name="config_pocketModeSupported">false</bool>
 </resources>

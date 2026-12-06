@@ -1,2 +1,3 @@
-# S Pen low-power wake event
+# S Pen low-power wake events (172: tip double-tap, 253: side-button hover)
+key 172 WAKEUP WAKE
 key 253 WAKEUP WAKE

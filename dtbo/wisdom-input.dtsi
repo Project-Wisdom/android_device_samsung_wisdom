@@ -13,6 +13,8 @@
 		gpio = <&gpg3 2 0>;
 		enable-active-high;
 		regulator-boot-on;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wisdom_tsp_ldo_en>;
 	};
 
 	wisdom_pen_supply: wacom-ldo-en {
@@ -22,6 +24,8 @@
 		regulator-max-microvolt = <3300000>;
 		gpio = <&gpg3 3 0>;
 		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wisdom_pen_ldo_en>;
 	};
 };
 
@@ -44,6 +48,26 @@
 		samsung,pin-function = <0xf>;
 		samsung,pin-pud = <0>;
 		samsung,pin-drv = <0>;
+	};
+};
+
+&pinctrl_3 {
+	wisdom_tsp_ldo_en: tsp-ldo-en-pdn {
+		samsung,pins = "gpg3-2";
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+
+	wisdom_pen_ldo_en: pen-ldo-en-pdn {
+		samsung,pins = "gpg3-3";
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+
+	wisdom_pen_fwe: epen-fwe-pdn {
+		samsung,pins = "gpg1-3";
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
 	};
 };
 
@@ -108,7 +132,7 @@
 		compatible = "wacom,w90xx";
 		reg = <0x56>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&wisdom_pen_irq>;
+		pinctrl-0 = <&wisdom_pen_irq &wisdom_pen_fwe>;
 		interrupt-parent = <&gpa1>;
 		interrupts = <1 8>;
 		vddo-supply = <&wisdom_pen_supply>;

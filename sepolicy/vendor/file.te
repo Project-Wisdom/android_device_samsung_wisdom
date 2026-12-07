@@ -38,6 +38,7 @@ type sysfs_charger, fs_type, sysfs_type;
 type sysfs_modem, fs_type, sysfs_type;
 type sysfs_camera, fs_type, sysfs_type;
 type sysfs_ss_writable, sysfs_type, rw_fs_type, fs_type;
+type sysfs_gpu_ro, fs_type, sysfs_type;
 type sysfs_gpu_writable, sysfs_type, rw_fs_type, fs_type;
 type sysfs_hmp_boost, sysfs_type, rw_fs_type, fs_type;
 type sysfs_info, sysfs_type, r_fs_type, fs_type;

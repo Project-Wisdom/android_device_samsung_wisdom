@@ -16,7 +16,7 @@ genfscon sysfs /devices/platform/11500000.mali/kprcs                            
 genfscon sysfs /devices/platform/11500000.mali/total_gpu_mem                      u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/11500000.mali/dvfs_min_lock                      u:object_r:sysfs_gpu_writable:s0
 genfscon sysfs /devices/platform/11500000.mali/dvfs_max_lock                      u:object_r:sysfs_gpu_writable:s0
-genfscon sysfs /devices/platform/11500000.mali/cur_freq                           u:object_r:sysfs_gpu_writable:s0
+genfscon sysfs /devices/platform/11500000.mali/cur_freq                           u:object_r:sysfs_gpu_ro:s0
 genfscon sysfs /devices/platform/11500000.mali/capacity_headroom                  u:object_r:sysfs_gpu_writable:s0
 genfscon sysfs /devices/platform/11ce0000.speedy/i2c-6/6-0000/s2mpu08-rtc/rtc     u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/11ce0000.speedy/i2c-5/5-0000/s2mpu08-rtc/rtc     u:object_r:sysfs_rtc:s0

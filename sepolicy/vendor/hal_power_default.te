@@ -3,6 +3,7 @@ allow hal_power_default sysfs_touchscreen_writable:dir r_dir_perms;
 allow hal_power_default sysfs_touchscreen_writable:file rw_file_perms;
 allow hal_power_default sysfs_spen:dir search;
 allow hal_power_default sysfs_spen:file rw_file_perms;
+allow hal_power_default sysfs_gpu_ro:file r_file_perms;
 allow hal_power_default sysfs_gpu_writable:file rw_file_perms;
 allow hal_power_default sysfs_hmp_boost:file rw_file_perms;
 

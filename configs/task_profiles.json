@@ -39,6 +39,25 @@
       ]
     },
     {
+      "Name": "WisdomHwcA53",
+      "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "cpuset",
+            "Path": "system-background"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "cpu",
+            "Path": "foreground"
+          }
+        }
+      ]
+    },
+    {
       "Name": "SCHED_QOS_SENSITIVE_EXTREME",
       "Actions": []
     },

@@ -42,6 +42,10 @@
     <!-- Keep fewer cached apps resident on the 3GB RAM SM-P205. -->
     <integer name="config_customizedMaxCachedProcesses">24</integer>
 
+    <!-- Disable Android's 58 MiB extra_free_kbytes reserve on 3GB RAM; kernel
+         watermark_scale_factor=85 + min_free_kbytes=16384 already guard order-4 ION. -->
+    <integer name="config_extraFreeKbytesAbsolute">0</integer>
+
     <!-- The Samsung flip-cover Hall sensor is wired as the standard lid switch. -->
     <bool name="config_lidControlsSleep">true</bool>
 

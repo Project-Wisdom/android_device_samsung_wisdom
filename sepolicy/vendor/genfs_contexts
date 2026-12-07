@@ -4,6 +4,8 @@ genfscon debugfs /mali/                           u:object_r:debugfs_mali:s0
 genfscon debugfs /scsc                            u:object_r:vendor_wlbtd_debugfs:s0
 genfscon proc /sys/vm/min_free_kbytes             u:object_r:proc_min_free_kbytes:s0
 genfscon proc /sys/vm/swappiness                  u:object_r:proc_swapiness:s0
+genfscon proc /sys/vm/dirty_background_bytes      u:object_r:proc_dirty:s0
+genfscon proc /sys/vm/dirty_bytes                 u:object_r:proc_dirty:s0
 genfscon sysfs /class/backlight/panel/brightness                                  u:object_r:sysfs_graphics:s0
 genfscon sysfs /class/backlight/panel/max_brightness                              u:object_r:sysfs_graphics:s0
 genfscon sysfs /class/input/input1                                                u:object_r:sysfs_input:s0
@@ -14,6 +16,8 @@ genfscon sysfs /devices/platform/11500000.mali/kprcs                            
 genfscon sysfs /devices/platform/11500000.mali/total_gpu_mem                      u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/11500000.mali/dvfs_min_lock                      u:object_r:sysfs_gpu_writable:s0
 genfscon sysfs /devices/platform/11500000.mali/dvfs_max_lock                      u:object_r:sysfs_gpu_writable:s0
+genfscon sysfs /devices/platform/11500000.mali/cur_freq                           u:object_r:sysfs_gpu_writable:s0
+genfscon sysfs /devices/platform/11500000.mali/capacity_headroom                  u:object_r:sysfs_gpu_writable:s0
 genfscon sysfs /devices/platform/11ce0000.speedy/i2c-6/6-0000/s2mpu08-rtc/rtc     u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/11ce0000.speedy/i2c-5/5-0000/s2mpu08-rtc/rtc     u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/11ce0000.speedy/i2c-5/5-0003/input/input11       u:object_r:sysfs_touchscreen_writable:s0

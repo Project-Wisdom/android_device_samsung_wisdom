@@ -50,7 +50,10 @@ WISDOM_DTB_IMAGE := $(PRODUCT_OUT)/dt.img
 $(WISDOM_DTB_IMAGE): $(INSTALLED_KERNEL_TARGET) $(WISDOM_MKDTIMG)
 	$(hide) test -f $(WISDOM_DTB_OBJ) || { echo "Missing $(WISDOM_DTB_OBJ)"; exit 1; }
 	$(hide) $(WISDOM_MKDTIMG) create $@ --page_size=2048 --id=0 --rev=0 --custom0=0 --custom1=255 --custom2=0 --custom3=0 $(WISDOM_DTB_OBJ)
+	$(hide) $(call assert-max-image-size,$@,$(BOARD_DTBIMG_PARTITION_SIZE),raw)
 	@echo "Made Wisdom DTB image: $@"
+
+INSTALLED_RADIOIMAGE_TARGET += $(WISDOM_DTB_IMAGE)
 
 .PHONY: wisdom-dtimage
 wisdom-dtimage: $(WISDOM_DTB_IMAGE)

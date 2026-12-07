@@ -158,11 +158,21 @@
     <!-- Enable framework handling for the power HAL double-tap-to-wake hint. -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
-    <!-- Avoid pinning around 150MB of files on 3GB RAM devices. -->
-    <string-array translatable="false" name="config_defaultPinnerServiceFiles" />
+    <!-- Pin core framework/system_server AOT binaries (~15.79 MiB) to stop D-state
+         filemap_fault stalls on InputDispatcher/system_server/UI under 3GB load,
+         RAM-neutrally offset by trimming default 20 MiB WebView pin to 4 MiB. -->
+    <string-array translatable="false" name="config_defaultPinnerServiceFiles">
+        <item>/system/framework/arm64/boot-framework.oat</item>
+        <item>/system/framework/arm64/boot.oat</item>
+        <item>/system/framework/oat/arm64/services.odex</item>
+    </string-array>
 
     <!-- Cap Home APK pinning to 32 MiB (down from 60 MiB default) on 3GB RAM. -->
     <integer name="config_pinnerHomePinBytes">33554432</integer>
+
+    <!-- Trim WebView pin from 20 MiB default to 4 MiB (-16 MiB) on Vanilla 3GB ROM
+         to keep total PinnerService mlock footprint RAM-neutral (-0.21 MiB net). -->
+    <integer name="config_pinnerWebviewPinBytes">4194304</integer>
 
     <!-- The RadioAccessFamilies supported by the device.
          Empty is viewed as "all".  Only used on devices which

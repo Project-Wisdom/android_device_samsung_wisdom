@@ -1,0 +1,22 @@
+#!/vendor/bin/sh
+
+set -eu
+
+# Spread high-rate display, GPU, and Wi-Fi/BT interrupts off CPU 0 onto
+# separate A53 cores (2/3/5), keeping A73 cores (6-7) clear of IRQ storms.
+while IFS=: read -r irq rest; do
+    irq="${irq#"${irq%%[![:space:]]*}"}"
+    case "$irq" in
+        ""|*[!0-9]*) continue ;;
+    esac
+    case "$rest" in
+        *"14860000.decon_f"*) cpu=2 ;;
+        *"11500000.mali"*)    cpu=3 ;;
+        *"scsc_wlbt"*)        cpu=5 ;;
+        *) continue ;;
+    esac
+    aff="/proc/irq/$irq/smp_affinity_list"
+    if [ -w "$aff" ]; then
+        echo "$cpu" > "$aff" 2>/dev/null || true
+    fi
+done < /proc/interrupts

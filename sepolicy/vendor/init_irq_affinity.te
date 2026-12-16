@@ -1,0 +1,9 @@
+type init_irq_affinity, domain;
+type init_irq_affinity_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(init_irq_affinity)
+
+allow init_irq_affinity proc_interrupts:file r_file_perms;
+allow init_irq_affinity proc_irq:dir r_dir_perms;
+allow init_irq_affinity proc_irq:file rw_file_perms;
+allow init_irq_affinity vendor_shell_exec:file rx_file_perms;

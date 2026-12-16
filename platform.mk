@@ -1,5 +1,11 @@
-# Dalvik
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+# Dalvik (3GB SM-P205 tablet profile; replaces 2GB phone-xhdpi-2048 defaults)
+PRODUCT_VENDOR_PROPERTIES += \
+    dalvik.vm.heapstartsize?=12m \
+    dalvik.vm.heapgrowthlimit?=192m \
+    dalvik.vm.heapsize?=512m \
+    dalvik.vm.heaptargetutilization?=0.70 \
+    dalvik.vm.heapminfree?=4m \
+    dalvik.vm.heapmaxfree?=16m
 
 # Audio
 TARGET_EXCLUDES_AUDIOFX := true
@@ -129,6 +135,7 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES += \
     fstab.enableswap \
+    init_irq_affinity \
     init_sensor_factory \
     init.exynos7904.rc \
     init.exynos7904.usb.rc \

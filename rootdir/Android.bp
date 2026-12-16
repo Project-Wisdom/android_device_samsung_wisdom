@@ -79,3 +79,9 @@ sh_binary {
     src: "bin/init_sensor_factory",
     vendor: true,
 }
+
+sh_binary {
+    name: "init_irq_affinity",
+    src: "bin/init_irq_affinity",
+    vendor: true,
+}

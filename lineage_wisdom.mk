@@ -35,6 +35,7 @@ PRODUCT_PACKAGES += \
     PhotoTable \
     Profiles \
     SPenSettings \
+    WisdomDesktopModeOverlay \
     WisdomRemovePackages
 
 # Restore the standard Android language set; this target does not inherit

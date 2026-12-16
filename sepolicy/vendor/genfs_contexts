@@ -123,6 +123,3 @@ genfscon sysfs /devices/platform/battery/power_supply/wireless/wakeup           
 genfscon sysfs /devices/platform/battery/power_supply/usb/wakeup                                                     u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/battery/power_supply/ac/wakeup                                                      u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/battery/power_supply/battery/wakeup                                                 u:object_r:sysfs_wakeup:s0
-
-# Spread high-rate display/GPU/WLBT IRQs across A53 cores without generic proc:file write
-genfscon proc /irq                                                                                                 u:object_r:proc_irq:s0

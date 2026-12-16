@@ -8,7 +8,6 @@ type debugfs_ion, fs_type, debugfs_type;
 type debugfs_ion_dma, fs_type, debugfs_type;
 
 # proc
-type proc_irq, fs_type, proc_type;
 type proc_min_free_kbytes, fs_type, proc_type;
 type proc_swapiness, fs_type, proc_type;
 

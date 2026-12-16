@@ -527,17 +527,10 @@ service init_sensor_factory /vendor/bin/init_sensor_factory
     oneshot
     disabled
 
-service init_irq_affinity /vendor/bin/init_irq_affinity
-    user root
-    group root
-    oneshot
-    disabled
-
 on property:sys.boot_completed=1
     write /sys/block/zram0/comp_algorithm lz4
     swapon_all /vendor/etc/fstab.enableswap
     setprop vendor.powerhal.init 1
-    start init_irq_affinity
 
     # The touchscreen factory node can appear after post-fs-data on SM-P205.
     # Re-apply ownership before SamsungDoze replays DOUBLE_TAP_TO_WAKE and

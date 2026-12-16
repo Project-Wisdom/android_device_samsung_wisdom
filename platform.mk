@@ -135,7 +135,6 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES += \
     fstab.enableswap \
-    init_irq_affinity \
     init_sensor_factory \
     init.exynos7904.rc \
     init.exynos7904.usb.rc \
